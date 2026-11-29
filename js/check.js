@@ -1,0 +1,158 @@
+// «Сравнить свою тренировку». Введённые значения живут только в памяти страницы:
+// ни localStorage, ни sessionStorage, ни адресная строка, ни сеть не используются.
+const DATA_URL = "data/groups.json";
+
+// Допустимые диапазоны ввода (шире, чем диапазоны набора)
+const FIELDS = [
+  { id: "duration", key: "duration_h", label: "Длительность", unit: "ч", min: 0.1, max: 6, digits: 2, required: true },
+  { id: "bpm", key: "avg_bpm", label: "Средний пульс", unit: "уд/мин", min: 40, max: 220, digits: 0 },
+  { id: "calories", key: "calories_kcal", label: "Расход калорий", unit: "ккал", min: 50, max: 5000, digits: 0 },
+];
+
+const $ = (id) => document.getElementById(id);
+let data;
+
+const fmt = (v, d = 0) =>
+  v == null ? "нет данных" : v.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/* ---------- Проверка ввода ---------- */
+function setError(id, text) {
+  $(`error-${id}`).textContent = text;
+  const input = $(id);
+  if (input) input.setAttribute("aria-invalid", text ? "true" : "false");
+}
+
+function clearErrors() {
+  FIELDS.forEach((f) => setError(f.id, ""));
+  $("error-form").textContent = "";
+}
+
+// Возвращает {values} или {errors}. Запятая и точка допустимы как десятичный разделитель.
+function readForm() {
+  const values = {};
+  let ok = true;
+  FIELDS.forEach((f) => {
+    const raw = $(f.id).value.trim().replace(",", ".");
+    if (raw === "") {
+      if (f.required) {
+        setError(f.id, `Введите ${f.label.toLowerCase()}.`);
+        ok = false;
+      }
+      return;
+    }
+    const num = Number(raw);
+    if (!Number.isFinite(num)) {
+      setError(f.id, "Введите число, например 1,25.");
+      ok = false;
+    } else if (num < f.min || num > f.max) {
+      setError(f.id, `Допустимо от ${fmt(f.min, f.digits)} до ${fmt(f.max, f.digits)} ${f.unit}.`);
+      ok = false;
+    } else {
+      values[f.key] = num;
+    }
+  });
+  if (ok && values.avg_bpm === undefined && values.calories_kcal === undefined) {
+    $("error-form").textContent = "Заполните средний пульс или расход калорий: достаточно одного поля.";
+    ok = false;
+  }
+  return ok ? values : null;
+}
+
+/* ---------- Результат ---------- */
+function position(v, m) {
+  if (v < m.q1) return "ниже: в нижней четверти записей профиля";
+  if (v > m.q3) return "выше: в верхней четверти записей профиля";
+  return "среднее: в средней половине записей профиля";
+}
+
+function buildResult(field, value, group) {
+  const m = group.metrics[field.key];
+  const o = data.overall[field.key];
+  const val = (v) => `${fmt(v, field.digits)} ${field.unit}`;
+  const pos = (v) => Math.min(100, Math.max(0, ((v - o.min) / (o.max - o.min)) * 100));
+
+  const wrap = el("div", "scale");
+  wrap.append(el("h3", "scale__title", `${field.label}, ${field.unit}`));
+
+  const track = el("div", "scale__track");
+  const range = el("div", "scale__range");
+  range.style.setProperty("--from", `${pos(m.q1)}%`);
+  range.style.setProperty("--size", `${pos(m.q3) - pos(m.q1)}%`);
+  const median = el("div", "scale__median");
+  median.style.setProperty("--at", `${pos(m.median)}%`);
+  const marker = el("div", "scale__marker");
+  marker.style.setProperty("--at", `${pos(value)}%`);
+  track.append(range, median, marker);
+
+  const ends = el("div", "scale__ends");
+  ends.append(el("span", "", `Минимум в наборе: ${val(o.min)}`), el("span", "", `Максимум: ${val(o.max)}`));
+
+  const pct = ((value - m.median) / m.median) * 100;
+  const diff = Math.abs(pct) < 0.05 ? "совпадает с медианой" : `на ${fmt(Math.abs(pct), 1)} % ${pct > 0 ? "выше" : "ниже"} медианы`;
+  let text = `Ваше значение: ${val(value)}. Положение: ${position(value, m)}. Медиана профиля — ${val(m.median)}, ваше значение ${diff}. «Среднее» — от ${val(m.q1)} до ${val(m.q3)}.`;
+  if (value < o.min || value > o.max) text += " Значение выходит за пределы диапазона, встречающегося в наборе.";
+
+  wrap.append(track, ends, el("p", "scale__values", text));
+  return wrap;
+}
+
+function showResult(group, values) {
+  const lead = `Профиль «${group.name}», записей в профиле: ${fmt(group.n)}. Кружок на шкале — ваше значение, тёмная засечка — медиана профиля, цветной отрезок — «среднее».`;
+  const nodes = FIELDS.filter((f) => values[f.key] !== undefined).map((f) => buildResult(f, values[f.key], group));
+  $("result-lead").textContent = group.n < 30 ? `${lead} Записей меньше 30, поэтому значения ориентировочные.` : lead;
+  $("result-scales").replaceChildren(...nodes);
+  $("result-section").hidden = false;
+  $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- Запуск ---------- */
+async function init() {
+  const status = $("status");
+  try {
+    const response = await fetch(DATA_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    data = await response.json();
+
+    const select = $("profile");
+    select.replaceChildren(
+      ...data.groups.map((g) => {
+        const option = el("option", "", g.name);
+        option.value = g.id;
+        return option;
+      })
+    );
+    const wanted = new URLSearchParams(location.search).get("id"); // в адресе только id профиля
+    if (data.groups.some((g) => g.id === wanted)) select.value = wanted;
+
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearErrors();
+      const values = readForm();
+      if (!values) {
+        $("result-section").hidden = true;
+        return;
+      }
+      showResult(data.groups.find((g) => g.id === select.value), values);
+    });
+    $("form").addEventListener("reset", () => {
+      clearErrors();
+      $("result-section").hidden = true;
+    });
+
+    status.hidden = true;
+    $("app").hidden = false;
+  } catch (error) {
+    console.error(error);
+    status.classList.add("status--error");
+    status.textContent = "Не удалось загрузить данные. Откройте сайт через Live Server или по опубликованной ссылке и обновите страницу.";
+  }
+}
+
+init();
