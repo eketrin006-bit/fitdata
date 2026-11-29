@@ -1,0 +1,3 @@
+/* Текст и картинка: на узком экране друг под другом, на широком — в два столбца */
+.split { display: grid; gap: var(--space-l); align-items: center; }
+@media (min-width: 768px) { .split { grid-template-columns: 1.3fr 1fr; } }

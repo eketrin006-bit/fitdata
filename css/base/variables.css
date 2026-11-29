@@ -1,0 +1,19 @@
+:root {
+  /* Палитра из задания */
+  --color-primary: #1D3D47;
+  --color-secondary: #4FB0A5;
+  --color-accent: #FF7A59;   /* только маркеры, крупные числа, кнопки с тёмным текстом */
+  --color-bg: #F5FAF9;
+  --color-surface: #FFFFFF;
+  --color-border: #D3E5E2;
+  --color-muted: #476069;    /* контраст с фоном выше 4,5:1 */
+
+  --font-heading: "Nunito", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --radius: 12px;
+}

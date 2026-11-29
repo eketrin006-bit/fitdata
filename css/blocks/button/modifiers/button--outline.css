@@ -1,0 +1,2 @@
+.button--outline { background: transparent; border: 2px solid var(--color-primary); }
+.button--outline:hover { background: var(--color-surface); }

@@ -1,0 +1,2 @@
+.actions__message { flex-basis: 100%; margin: 0; color: var(--color-muted); }
+.actions__message:empty { display: none; }

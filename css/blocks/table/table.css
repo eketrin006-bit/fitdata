@@ -1,0 +1,3 @@
+/* Узкий экран: таблица разворачивается в карточки */
+.table, .table__body, .table__row, .table__rowhead, .table__cell { display: block; }
+.table { width: 100%; }

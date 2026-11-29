@@ -1,0 +1,1 @@
+.scale__marker { position: absolute; top: 50%; left: var(--at); width: 20px; height: 20px; transform: translate(-50%, -50%); background: var(--color-accent); border: 3px solid var(--color-primary); border-radius: 50%; }

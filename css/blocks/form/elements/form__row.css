@@ -1,0 +1,3 @@
+/* Узкий экран: поля в один столбец */
+.form__row { display: grid; gap: var(--space-m); }
+@media (min-width: 768px) { .form__row { grid-template-columns: repeat(3, 1fr); } }

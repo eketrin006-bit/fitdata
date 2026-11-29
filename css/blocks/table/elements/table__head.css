@@ -1,0 +1,5 @@
+/* На узком экране заголовок скрыт визуально: подписи берутся из data-label */
+.table__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 768px) {
+  .table__head { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: table-header-group; }
+}

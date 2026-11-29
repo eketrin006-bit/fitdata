@@ -1,0 +1,2 @@
+.figures { display: grid; gap: var(--space-m); margin: 0; }
+@media (min-width: 768px) { .figures { grid-template-columns: repeat(3, 1fr); } }

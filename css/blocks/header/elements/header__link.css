@@ -1,0 +1,2 @@
+.header__link { color: var(--color-primary); text-decoration: none; padding: 0.4rem 0; border-bottom: 3px solid transparent; }
+.header__link:hover { border-bottom-color: var(--color-secondary); }

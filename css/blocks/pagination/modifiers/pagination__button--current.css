@@ -1,0 +1,2 @@
+.pagination__button--current { background: var(--color-primary); color: #FFFFFF; }
+.pagination__button--current:hover:not(:disabled) { background: var(--color-primary); }

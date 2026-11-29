@@ -1,0 +1,2 @@
+.filters__row { display: grid; gap: var(--space-m); align-items: end; }
+@media (min-width: 768px) { .filters__row { grid-template-columns: repeat(3, 1fr) auto; } }
