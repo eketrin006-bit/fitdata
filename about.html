@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О данных — FitData</title>
+  <meta name="description" content="Источник и версия набора Gym Members Exercise Dataset, подготовка данных, ограничения, глоссарий, авторы и источники изображений.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Gym Members Exercise Dataset",
+    "description": "Учебный набор данных о 973 посетителях спортивного зала: возраст, пол, вес, рост, пульс, длительность тренировки, расход калорий, тип тренировки и уровень опыта.",
+    "url": "https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset",
+    "creator": { "@type": "Person", "name": "Vala Khorasani" },
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "keywords": ["fitness", "gym", "exercise", "heart rate", "calories"],
+    "variableMeasured": ["Age", "Gender", "Weight (kg)", "Height (m)", "Max_BPM", "Avg_BPM", "Resting_BPM", "Session_Duration (hours)", "Calories_Burned", "Workout_Type", "Fat_Percentage", "Water_Intake (liters)", "Workout_Frequency (days/week)", "Experience_Level", "BMI"],
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">FitData</a>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__link" href="index.html">Главная</a>
+        <a class="header__link" href="workouts.html">Каталог</a>
+        <a class="header__link" href="metrics.html">Показатели</a>
+        <a class="header__link" href="compare.html">Сравнение</a>
+        <a class="header__link" href="check.html">Своя тренировка</a>
+        <a class="header__link header__link--current" href="about.html" aria-current="page">О данных</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Секция 1: первый экран -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">О данных</h1>
+        <p class="hero__lead">Здесь описано, откуда взяты данные, как они подготовлены и чем ограничены. Это важно прочитать до того, как делать выводы по графикам и таблицам.</p>
+      </div>
+    </section>
+    <figure class="banner container">
+  <img class="banner__img" src="images/about-960.webp" srcset="images/about-480.webp 480w, images/about-960.webp 960w" sizes="(min-width: 1120px) 1120px, 100vw" width="960" height="640" loading="lazy" alt="Гантели">
+</figure>
+
+    <!-- Секция 2: источник и версия -->
+    <section class="section" aria-labelledby="source-title">
+      <div class="container">
+        <h2 class="section__title" id="source-title">Источник и версия набора</h2>
+        <dl class="facts">
+          <dt class="facts__term">Название</dt>
+          <dd class="facts__value">Gym Members Exercise Dataset</dd>
+          <dt class="facts__term">Автор набора</dt>
+          <dd class="facts__value">Vala Khorasani (valakhorasani)</dd>
+          <dt class="facts__term">Платформа</dt>
+          <dd class="facts__value"><a href="https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset">Kaggle</a></dd>
+          <dt class="facts__term">Лицензия</dt>
+          <dd class="facts__value"><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></dd>
+          <dt class="facts__term">Обновление на Kaggle</dt>
+          <dd class="facts__value">октябрь 2024 года, заявленная частота обновлений — раз в квартал</dd>
+          <dt class="facts__term">Записей</dt>
+          <dd class="facts__value"><span id="total">…</span></dd>
+          <dt class="facts__term">Возраст в наборе</dt>
+          <dd class="facts__value"><span id="ages">…</span></dd>
+        </dl>
+        <p class="section__text">Описание набора также размещено на этой странице в разметке Schema.org (тип Dataset, формат JSON-LD): так его могут понять поисковые системы.</p>
+        <div class="status" id="status" role="status" hidden></div>
+      </div>
+    </section>
+
+    <!-- Секция 3: как готовили данные -->
+    <section class="section" aria-labelledby="prep-title">
+      <div class="container">
+        <h2 class="section__title" id="prep-title">Как готовили данные</h2>
+        <h3 class="section__subtitle">Схема полей</h3>
+        <div id="fields-table"></div>
+        <h3 class="section__subtitle">Шаги очистки</h3>
+        <ol class="list">
+          <li class="list__item">Загрузка и проверка: 973 строки и 15 столбцов, пропусков и дубликатов нет.</li>
+          <li class="list__item">Проверка значений: четыре типа тренировки, три уровня опыта; индекс массы тела совпадает с формулой «вес делить на квадрат роста».</li>
+          <li class="list__item">Выбросы найдены по правилу 1,5 межквартильного размаха, но записи не удалялись: значения лежат в допустимых диапазонах набора.</li>
+          <li class="list__item">Возрастные группы: 18–29, 30–39, 40–49 и 50–59 лет; в каждой достаточно записей.</li>
+          <li class="list__item">Профили: тип тренировки и уровень опыта, всего 12; для каждого посчитаны медианы и квартили.</li>
+          <li class="list__item">Порог в 30 записей: в каталоге остаются профили не меньше этого размера, сейчас порог проходят все 12.</li>
+          <li class="list__item">Результат сохранён в три файла JSON без идентификаторов участников, которых нет в самом наборе.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Секция 4: ограничения -->
+    <section class="section" aria-labelledby="limits-title">
+      <div class="container">
+        <h2 class="section__title" id="limits-title">Ограничения набора</h2>
+        <ul class="list">
+          <li class="list__item">Данные учебные: их происхождение не подтверждено проверяемым источником, и часть подобных наборов создаётся искусственно.</li>
+          <li class="list__item">Данные не получены в клиническом исследовании и не отражают реальную популяцию, поэтому выводы справедливы только «в этом наборе».</li>
+          <li class="list__item">Расход калорий в трекерах — оценка, а не прямое измерение, и значения у разных приборов могут отличаться.</li>
+          <li class="list__item">Набор не обновлялся с октября 2024 года, хотя автор заявлял квартальные обновления.</li>
+          <li class="list__item">Зависимости на графиках показывают связь показателей, но не доказывают причину.</li>
+          <li class="list__item">Сервис не является медицинским и не даёт рекомендаций по тренировкам, питанию и лечению.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Секция 5: глоссарий -->
+    <section class="section" aria-labelledby="glossary-title">
+      <div class="container">
+        <h2 class="section__title" id="glossary-title">Глоссарий</h2>
+        <dl class="facts">
+          <dt class="facts__term">Пульс покоя</dt>
+          <dd class="facts__value">Число ударов сердца в минуту в спокойном состоянии, например после отдыха. В наборе измеряется в ударах в минуту (уд/мин). Сервис показывает его только как значение из набора и не использует для оценки здоровья или рекомендаций.</dd>
+          <dt class="facts__term">Средний пульс</dt>
+          <dd class="facts__value">Среднее число ударов сердца в минуту за время одной тренировки. В каждой записи набора это одно число в уд/мин. Для профилей мы считаем медиану среднего пульса, то есть типичное значение, которое не искажается редкими крайними случаями.</dd>
+          <dt class="facts__term">Максимальный пульс</dt>
+          <dd class="facts__value">Наибольшее число ударов сердца в минуту, которое трекер зафиксировал за тренировку. Показатель есть в наборе, но сервис не вычисляет по нему зоны нагрузки и не даёт рекомендаций по интенсивности занятий. Единица измерения — уд/мин.</dd>
+          <dt class="facts__term">Индекс массы тела</dt>
+          <dd class="facts__value">Число, равное весу в килограммах, делённому на квадрат роста в метрах (кг/м²). В сервисе это лишь числовой показатель набора: мы не присваиваем ему оценочных названий и не делаем выводов о здоровье человека.</dd>
+          <dt class="facts__term">Медиана</dt>
+          <dd class="facts__value">Серединное значение ряда: половина записей лежит ниже него, половина выше. Медиана устойчива к редким крайним значениям, поэтому мы используем её вместе с квартилями, а не только среднее арифметическое. Например, медиана чисел 1, 3 и 10 равна 3.</dd>
+          <dt class="facts__term">Квартиль</dt>
+          <dd class="facts__value">Значение, которое делит упорядоченный ряд на четверти. Нижний квартиль отделяет четверть самых низких значений, верхний — четверть самых высоких. Половина записей лежит между ними; на шкалах сайта этот отрезок назван «средним». Подробнее — в окне «Как читать квартили».</dd>
+          <dt class="facts__term">Профиль тренировки</dt>
+          <dd class="facts__value">Группа записей набора с одним типом тренировки (кардио, HIIT, силовая или йога) и одним уровнем опыта. Всего получается 12 профилей. Для каждого профиля сайт показывает число записей, медианы и квартили длительности, среднего пульса и расхода калорий.</dd>
+          <dt class="facts__term">Расход калорий</dt>
+          <dd class="facts__value">Количество энергии в килокалориях (ккал), которое, по записи в наборе, потрачено за одну тренировку. В трекерах это, как правило, оценка по формуле с учётом пульса, веса и возраста, а не прямое измерение, поэтому у разных приборов цифры могут отличаться.</dd>
+          <dt class="facts__term">Корреляция</dt>
+          <dd class="facts__value">Число от −1 до 1, которое показывает, насколько два показателя меняются вместе. Значение около 0 означает, что связи почти нет, около 1 — что один показатель растёт вместе с другим. Корреляция не доказывает, что один показатель вызывает другой.</dd>
+          <dt class="facts__term">Выброс</dt>
+          <dd class="facts__value">Значение, которое заметно отличается от основной массы записей. В этом наборе мы нашли выбросы по правилу 1,5 IQR, но не удаляли их: значения лежат в допустимых диапазонах набора. Медиана и квартили к таким значениям устойчивы.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Секция 6: авторы, лицензии, источники изображений -->
+    <section class="section" aria-labelledby="credits-title">
+      <div class="container">
+        <h2 class="section__title" id="credits-title">Авторы, лицензии и источники</h2>
+        <h3 class="section__subtitle">Авторы</h3>
+        <p class="section__text"><!-- TODO: впишите свои данные -->Автор работы: Якименко Екатерина, 301 группа, 2026г.. Курсовая работа по веб-дизайну.</p>
+        <h3 class="section__subtitle">Лицензии</h3>
+        <ul class="list">
+          <li class="list__item">Данные: Gym Members Exercise Dataset, автор Vala Khorasani, лицензия Apache 2.0. Данные очищены и агрегированы.</li>
+          <li class="list__item">Графики: библиотека Chart.js, лицензия MIT.</li>
+          <li class="list__item">Шрифты Nunito и Open Sans: Google Fonts, лицензия SIL Open Font License.</li>
+          <li class="list__item">Схема пульса на странице «Показатели» нарисована автором работы.</li>
+        </ul>
+        <h3 class="section__subtitle">Источники изображений</h3>
+        <!-- TODO: для каждой фотографии впишите название, автора, ссылку и сервис -->
+        <ul class="list">
+          <li class="list__item">Главная, первый экран (hero):  Alexandra Tran,  https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY , Unsplash.</li>
+          <li class="list__item">Главная, текст о данных (data): Andrea Piacquadio, https://images.pexels.com/photos/3767517/pexels-photo-3767517.jpeg, Pexels.</li>
+          <li class="list__item">Главная, призыв к каталогу (cta): Ivan S, https://images.pexels.com/photos/6648548/pexels-photo-6648548.jpeg,  Pexels.</li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="workouts.html">Перейти в каталог</a>
+          <a class="button button--outline" href="metrics.html">Показатели и графики</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">Источник данных: <a class="footer__link" href="https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset">«Gym Members Exercise Dataset»</a>, автор Vala Khorasani, Kaggle, лицензия Apache 2.0. Данные обработаны: очищены и агрегированы. Они учебные и не отражают реальную популяцию.</p>
+      <button class="button button--link footer__button" type="button" data-modal="origin">Происхождение данных</button>
+    </div>
+  </footer>
+
+  <script src="js/modal.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>
