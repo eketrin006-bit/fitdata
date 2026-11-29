@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitData — показатели тренировок на данных фитнестрекеров</title>
+  <meta name="description" content="Учебный веб-сервис: типичные длительность, пульс и расход калорий по профилям тренировок. Каталог, сравнение и графики.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">FitData</a>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__link header__link--current" href="index.html" aria-current="page">Главная</a>
+        <a class="header__link" href="workouts.html">Каталог</a>
+        <a class="header__link" href="metrics.html">Показатели</a>
+        <a class="header__link" href="compare.html">Сравнение</a>
+        <a class="header__link" href="check.html">Своя тренировка</a>
+        <a class="header__link" href="about.html">О данных</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Секция 1: первый экран -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <h1 class="hero__title">Показатели тренировок и фитнестрекинг</h1>
+          <p class="hero__lead">Фитнестрекеры записывают длительность тренировок, пульс и расход калорий. Здесь такие записи из учебного набора собраны в профили: смотрите типичные значения, сравнивайте профили и сопоставляйте с ними свою тренировку.</p>
+          <p class="hero__count"><span id="total">…</span> записей в наборе</p>
+          <aside class="note">
+            <p class="note__text">Сервис основан на учебных данных и не является медицинской оценкой. Он не дает рекомендаций по тренировкам, питанию и лечению. При проблемах со здоровьем обратитесь к врачу.</p>
+          </aside>
+        </div>
+        <figure class="hero__figure">
+          <img class="media__img" src="images/hero-960.webp" srcset="images/hero-480.webp 480w, images/hero-960.webp 960w" sizes="(min-width: 768px) 40vw, 100vw" width="960" height="640" loading="lazy" alt="Человек на тренировке в спортивном зале">
+        </figure>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="status" id="status" role="status">Загружаем данные…</div>
+    </div>
+
+    <!-- Секция 2: три показателя -->
+    <section class="section" aria-labelledby="figures-title">
+      <div class="container">
+        <h2 class="section__title" id="figures-title">Типичные показатели набора</h2>
+        <dl class="figures" id="figures"></dl>
+      </div>
+    </section>
+
+    <!-- Секция 3: текст с фотографией -->
+    <section class="section" aria-labelledby="about-title">
+      <div class="container split">
+        <div>
+          <h2 class="section__title" id="about-title">Что показывают данные фитнестрекеров</h2>
+          <p class="section__text">Фитнестрекер записывает несколько простых показателей: сколько длилась тренировка, какой был пульс и сколько энергии, по оценке прибора, потрачено. В нашем наборе таких записей <span data-total>…</span>, и в каждой есть ещё возраст, пол, тип тренировки и уровень опыта. Мы не показываем отдельных людей: записи объединены в профили по типу тренировки и уровню опыта, а для каждого профиля считаются типичные значения — медиана и квартили. Например, расход калорий мы сравниваем с медианой по всему набору, а не с «нормой». Так видно, чем профили отличаются друг от друга и насколько похожи записи внутри одного профиля. Важно помнить, что данные учебные, поэтому все выводы относятся только к этому набору, а не к людям вообще.</p>
+          <p class="section__text"><button class="button button--link" type="button" data-modal="metrics">Расшифровка показателей</button></p>
+        </div>
+        <figure class="split__media">
+          <img class="media__img" src="images/data-960.webp" srcset="images/data-480.webp 480w, images/data-960.webp 960w" sizes="(min-width: 768px) 40vw, 100vw" width="960" height="640" loading="lazy" alt="Спортивный инвентарь на полу зала">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Секция 4: три карточки профилей -->
+    <section class="section" aria-labelledby="profiles-title">
+      <div class="container">
+        <h2 class="section__title" id="profiles-title">Три самых многочисленных профиля</h2>
+        <p class="section__text">Профиль — это тип тренировки и уровень опыта. Здесь показаны те, где больше всего записей. Остальные есть в каталоге.</p>
+        <div class="catalog__grid" id="profiles"></div>
+      </div>
+    </section>
+
+    <!-- Секция 5: вопросы и ответы -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="section__title" id="faq-title">Можно ли сравнивать себя с этими данными</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary class="faq__question">Можно ли сравнивать свою тренировку с этими цифрами?</summary>
+            <p class="faq__answer">Можно, но осторожно. Медианы и квартили описывают записи этого учебного набора, а не людей вообще. Такое сравнение помогает понять, как читать показатели, но не является оценкой вашей тренировки и не говорит, хорошо она прошла или плохо.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Откуда эти данные и можно ли им доверять?</summary>
+            <p class="faq__answer">Источник — набор «Gym Members Exercise Dataset» с платформы Kaggle, лицензия Apache 2.0. Его происхождение не подтверждено проверяемым источником, а часть подобных наборов создаётся искусственно. Поэтому мы пишем «в этом наборе», а не «у людей».</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Сохраняет ли сайт мои цифры?</summary>
+            <p class="faq__answer">Нет. Форма сравнения считает прямо в браузере, введённые значения нигде не сохраняются и никуда не передаются. На вашем устройстве хранится только список избранных профилей.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">Даёт ли сервис советы по тренировкам?</summary>
+            <p class="faq__answer">Нет. Сервис не является медицинским и не рекомендует тренировки, питание или лечение. При вопросах о здоровье обратитесь к врачу.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 6: призыв -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container split">
+        <div>
+          <h2 class="section__title" id="cta-title">Перейдите к каталогу профилей</h2>
+          <p class="section__text">Отфильтруйте профили по типу тренировки и уровню опыта, отсортируйте по расходу калорий и откройте карточку с подробными цифрами.</p>
+          <div class="actions">
+            <a class="button" href="workouts.html">Открыть каталог</a>
+            <a class="button button--outline" href="metrics.html">Показатели и графики</a>
+          </div>
+        </div>
+        <figure class="split__media">
+          <img class="media__img" src="images/cta-960.webp" srcset="images/cta-480.webp 480w, images/cta-960.webp 960w" sizes="(min-width: 768px) 40vw, 100vw" width="960" height="640" loading="lazy" alt="Бегуны на утренней пробежке">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">Источник данных: <a class="footer__link" href="https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset">«Gym Members Exercise Dataset»</a>, автор Vala Khorasani, Kaggle, лицензия Apache 2.0. Данные обработаны: очищены и агрегированы. Они учебные и не отражают реальную популяцию.</p>
+      <button class="button button--link footer__button" type="button" data-modal="origin">Происхождение данных</button>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <h3 class="card__title"></h3>
+      <p class="card__meta"></p>
+      <dl class="card__stats">
+        <div class="card__stat card__stat--main">
+          <dt>Медианный расход калорий</dt>
+          <dd><span data-calories></span> ккал</dd>
+        </div>
+        <div class="card__stat">
+          <dt>Длительность</dt>
+          <dd><span data-duration></span> ч</dd>
+        </div>
+        <div class="card__stat">
+          <dt>Средний пульс</dt>
+          <dd><span data-bpm></span> уд/мин</dd>
+        </div>
+      </dl>
+      <a class="button card__link" href="#">Открыть профиль</a>
+      <button class="button button--outline" type="button" data-quick>Быстрый просмотр</button>
+    </article>
+  </template>
+
+  <script src="js/modal.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
