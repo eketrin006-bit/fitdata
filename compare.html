@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение профилей — FitData</title>
+  <meta name="description" content="Сравнение двух профилей тренировок: медианы, квартили и число записей по длительности, пульсу и расходу калорий.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="header__logo" href="index.html">FitData</a>
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__link" href="index.html">Главная</a>
+        <a class="header__link" href="workouts.html">Каталог</a>
+        <a class="header__link" href="metrics.html">Показатели</a>
+        <a class="header__link header__link--current" href="compare.html" aria-current="page">Сравнение</a>
+        <a class="header__link" href="check.html">Своя тренировка</a>
+        <a class="header__link" href="about.html">О данных</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Секция 1: первый экран -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Сравнение профилей</h1>
+        <p class="hero__lead">Выберите два профиля тренировок и сравните их типичные значения: медианы, квартили и число записей. Сравнение показывает различия только внутри этого учебного набора и не является оценкой тренировок или рекомендацией.</p>
+      </div>
+    </section>
+ <figure class="banner container">
+  <img class="banner__img" src="images/compare960.webp" srcset="images/compare-480.webp 480w, images/compare-960.webp 960w" sizes="(min-width: 1120px) 1120px, 100vw" width="960" height="640" loading="lazy" alt="Девушка на беговой дорожке">
+</figure>
+    <div class="container">
+      <div class="status" id="status" role="status">Загружаем данные…</div>
+    </div>
+
+    <div id="app" hidden>
+      <!-- Секция 2: выбор двух профилей -->
+      <section class="filters" aria-labelledby="choose-title">
+        <div class="container">
+          <h2 class="visually-hidden" id="choose-title">Выбор профилей</h2>
+          <div class="filters__row">
+            <div class="filters__field">
+              <label class="filters__label" for="a">Первый профиль</label>
+              <select class="filters__control" id="a"></select>
+            </div>
+            <div class="filters__field">
+              <label class="filters__label" for="b">Второй профиль</label>
+              <select class="filters__control" id="b"></select>
+            </div>
+            <button class="button button--outline" id="swap" type="button">Поменять местами</button>
+          </div>
+          <p class="status status--error" id="message" role="status" hidden>Выбраны одинаковые профили. Выберите два разных, чтобы увидеть различия.</p>
+        </div>
+      </section>
+
+      <div id="result">
+        <!-- Секция 3: таблица -->
+        <section class="section" aria-labelledby="table-title">
+          <div class="container">
+            <h2 class="section__title" id="table-title">Таблица сравнения</h2>
+            <div id="table-box"></div>
+          </div>
+        </section>
+
+        <!-- Секция 4: пояснение различий -->
+        <section class="section" aria-labelledby="explain-title">
+          <div class="container">
+            <h2 class="section__title" id="explain-title">Чем отличаются профили</h2>
+            <p class="section__text" id="explain"></p>
+            <p class="section__text"><button class="button button--link" type="button" data-modal="quartiles">Как читать квартили</button></p>
+          </div>
+        </section>
+
+        <!-- Секция 5: ссылки на карточки -->
+        <section class="section" aria-labelledby="links-title">
+          <div class="container">
+            <h2 class="section__title" id="links-title">Подробнее о профилях</h2>
+            <div class="actions">
+              <a class="button" id="link-a" href="workout.html"></a>
+              <a class="button" id="link-b" href="workout.html"></a>
+              <a class="button button--outline" href="check.html">Сравнить свою тренировку</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">Источник данных: <a class="footer__link" href="https://www.kaggle.com/datasets/valakhorasani/gym-members-exercise-dataset">«Gym Members Exercise Dataset»</a>, автор Vala Khorasani, Kaggle, лицензия Apache 2.0. Данные обработаны: очищены и агрегированы. Они учебные и не отражают реальную популяцию.</p>
+      <button class="button button--link footer__button" type="button" data-modal="origin">Происхождение данных</button>
+    </div>
+  </footer>
+
+  <script src="js/modal.js"></script>
+  <script src="js/compare.js"></script>
+</body>
+</html>
