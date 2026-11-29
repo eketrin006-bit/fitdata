@@ -1,0 +1,2 @@
+.hero__inner { display: grid; gap: var(--space-l); align-items: center; }
+@media (min-width: 768px) { .hero__inner { grid-template-columns: 1.5fr 1fr; } }

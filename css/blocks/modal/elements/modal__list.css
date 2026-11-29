@@ -1,0 +1,3 @@
+.modal__list { margin: 0 0 var(--space-m); }
+.modal__list dt { font-weight: 600; margin-top: var(--space-s); }
+.modal__list dd { margin: 0; color: var(--color-muted); }

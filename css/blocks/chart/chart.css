@@ -1,0 +1,2 @@
+.chart { position: relative; height: 320px; margin-bottom: var(--space-m); padding: var(--space-s); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+@media (min-width: 768px) { .chart { height: 440px; padding: var(--space-m); } }

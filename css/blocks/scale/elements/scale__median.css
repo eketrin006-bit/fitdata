@@ -1,0 +1,1 @@
+.scale__median { position: absolute; top: -6px; bottom: -6px; left: var(--at); width: 4px; transform: translateX(-50%); background: var(--color-primary); border-radius: 2px; }

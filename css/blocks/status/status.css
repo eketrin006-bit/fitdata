@@ -1,0 +1,2 @@
+.status { padding: var(--space-m); border-left: 6px solid var(--color-secondary); background: var(--color-surface); border-radius: var(--radius); margin-bottom: var(--space-m); }
+.status[hidden] { display: none; }
