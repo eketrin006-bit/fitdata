@@ -1,0 +1,1 @@
+.scale__ends { display: flex; justify-content: space-between; gap: var(--space-s); margin-top: var(--space-s); font-size: 0.85rem; color: var(--color-muted); }

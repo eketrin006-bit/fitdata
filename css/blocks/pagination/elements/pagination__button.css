@@ -1,0 +1,7 @@
+.pagination__button {
+  min-width: 44px; min-height: 44px; padding: 0.5rem 1rem;
+  font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--color-primary);
+  background: var(--color-surface); border: 2px solid var(--color-primary); border-radius: var(--radius); cursor: pointer;
+}
+.pagination__button:hover:not(:disabled) { background: var(--color-bg); }
+.pagination__button:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -1,0 +1,2 @@
+.facts__value { margin: 0 0 var(--space-s); max-width: 65ch; }
+@media (min-width: 768px) { .facts__value { margin-bottom: 0; } }

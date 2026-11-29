@@ -1,0 +1,2 @@
+.note-section { padding-bottom: var(--space-xl); }
+.note { max-width: 46rem; padding: var(--space-l); background: var(--color-surface); border-left: 6px solid var(--color-secondary); border-radius: var(--radius); }

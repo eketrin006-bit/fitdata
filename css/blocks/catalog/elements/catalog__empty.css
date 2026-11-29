@@ -1,0 +1,1 @@
+.catalog__empty { grid-column: 1 / -1; padding: var(--space-l); text-align: center; color: var(--color-muted); }

@@ -1,0 +1,4 @@
+/* Таблица с текстом: выравнивание по левому краю */
+@media (min-width: 768px) {
+  .table--text .table__cell, .table--text .table__th { text-align: left; }
+}

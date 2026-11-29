@@ -1,0 +1,2 @@
+.form__error { margin: 0; font-size: 0.9rem; font-weight: 600; color: #B3261E; }
+.form__error:empty { display: none; }

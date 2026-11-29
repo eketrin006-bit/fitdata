@@ -1,0 +1,1 @@
+.catalog__grid { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }

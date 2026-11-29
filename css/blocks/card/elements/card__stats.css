@@ -1,0 +1,1 @@
+.card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); margin: 0; }

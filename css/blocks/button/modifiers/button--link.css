@@ -1,0 +1,2 @@
+.button--link { min-height: 44px; padding: 0.5rem 0; background: transparent; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+.button--link:hover { background: transparent; text-decoration-thickness: 2px; }

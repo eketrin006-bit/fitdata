@@ -1,0 +1,2 @@
+.facts__term { margin-top: var(--space-m); font-family: var(--font-heading); font-weight: 800; }
+@media (min-width: 768px) { .facts__term { margin-top: 0; } }
