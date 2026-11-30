@@ -4,10 +4,9 @@
 
 Курсовая работа по веб-дизайну. Вариант А (набор «Gym Members Exercise Dataset»).
 
-**Репозиторий:** <!-- TODO --> https://github.com/ВАШ-ЛОГИН/НАЗВАНИЕ-РЕПОЗИТОРИЯ
+**Репозиторий:**  https://github.com/eketrin006-bit/fitdata
 
-**Сайт (GitHub Pages):** <!-- TODO: вставьте ссылку на GitHub Pages --> https://ВАШ-ЛОГИН.github.io/НАЗВАНИЕ-РЕПОЗИТОРИЯ/
-
+**Сайт (GitHub Pages):**  https://eketrin006-bit.github.io/fitdata/
 > Сервис основан на учебных данных и не является медицинской оценкой. Он не дает рекомендаций по тренировкам, питанию и лечению. При проблемах со здоровьем обратитесь к врачу.
 
 ## Цель ресурса
@@ -16,7 +15,6 @@
 
 ## Скриншоты
 
-<!-- TODO: сделайте скриншоты страниц, положите в docs/screenshots/ и проверьте, что картинки отображаются -->
 
 | Страница | Скриншот |
 |---|---|
@@ -108,7 +106,7 @@
 
 ### Подготовка данных
 
-**Ноутбук Google Colab со всеми шагами очистки:** <!-- TODO: https://colab.research.google.com/github/ЛОГИН/РЕПОЗИТОРИЙ/blob/main/notebooks/prepare_data.ipynb --> [открыть в Colab](https://colab.research.google.com/github/ЛОГИН/РЕПОЗИТОРИЙ/blob/main/notebooks/prepare_data.ipynb)
+**Ноутбук Google Colab со всеми шагами очистки:** <!-- TODO: https://colab.research.google.com/github/ЛОГИН/РЕПОЗИТОРИЙ/blob/main/notebooks/prepare_data.ipynb --> [открыть в Colab](https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb)
 
 Исходный файл (`data/raw/gym_members_exercise_tracking.csv`, 65 КБ) лежит в репозитории, так как он значительно меньше 10 МБ. Все шаги выполняет один скрипт:
 
