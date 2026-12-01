@@ -1,1 +1,6 @@
-.hero { padding: var(--space-xl) 0 var(--space-l); }
+/* Первый экран: спокойный фон с мягким пятном цвета палитры */
+.hero {
+  padding: var(--space-xl) 0 var(--space-l);
+  background: radial-gradient(60rem 28rem at 90% -20%, rgba(79, 176, 165, 0.18), transparent 65%), var(--color-bg);
+}
+@media (min-width: 768px) { .hero { padding: var(--space-2xl) 0 var(--space-xl); } }
