@@ -65,6 +65,30 @@ function readForm() {
   return ok ? values : null;
 }
 
+/* ---------- Ползунки рядом с полями ---------- */
+// Ползунок удобно двигать, а текстовое поле остаётся основным: значения синхронизируются.
+function formatValue(value, digits) {
+  return digits > 0 ? value.toFixed(digits).replace(".", ",") : String(value);
+}
+
+function bindRange(field) {
+  const input = $(field.id);
+  const range = $(`${field.id}-range`);
+  if (!input || !range) return;
+
+  range.addEventListener("input", () => {
+    input.value = formatValue(Number(range.value), field.digits);
+    setError(field.id, "");
+  });
+
+  input.addEventListener("input", () => {
+    const num = Number(input.value.trim().replace(",", "."));
+    if (Number.isFinite(num) && num >= field.min && num <= field.max) {
+      range.value = String(num);
+    }
+  });
+}
+
 /* ---------- Результат ---------- */
 function position(v, m) {
   if (v < m.q1) return "ниже: в нижней четверти записей профиля";
@@ -109,6 +133,8 @@ function showResult(group, values) {
   $("result-lead").textContent = group.n < 30 ? `${lead} Записей меньше 30, поэтому значения ориентировочные.` : lead;
   $("result-scales").replaceChildren(...nodes);
   $("result-section").hidden = false;
+  // Секция была скрыта при инициализации AOS — пересчитываем позиции для появления блока
+  if (window.AOS) AOS.refresh();
   $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -131,6 +157,8 @@ async function init() {
     const wanted = new URLSearchParams(location.search).get("id"); // в адресе только id профиля
     if (data.groups.some((g) => g.id === wanted)) select.value = wanted;
 
+    FIELDS.forEach(bindRange);
+
     $("form").addEventListener("submit", (e) => {
       e.preventDefault();
       clearErrors();
@@ -148,6 +176,8 @@ async function init() {
 
     status.hidden = true;
     $("app").hidden = false;
+    // Контейнер был скрыт при инициализации AOS — пересчитываем позиции для появления блоков
+    if (window.AOS) AOS.refresh();
   } catch (error) {
     console.error(error);
     status.classList.add("status--error");
