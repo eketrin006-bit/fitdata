@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,7 +31,7 @@
     <section class="hero">
       <div class="container hero__inner">
         <div>
-          <h1 class="hero__title">Показатели тренировок и фитнестрекинг</h1>
+          <h1 class="hero__title">Показатели тренировок и <span class="hero__accent">фитнестрекинг</span></h1>
           <p class="hero__lead">Фитнестрекеры записывают длительность тренировок, пульс и расход калорий. Здесь такие записи из учебного набора собраны в профили: смотрите типичные значения, сравнивайте профили и сопоставляйте с ними свою тренировку.</p>
           <p class="hero__count"><span id="total">…</span> записей в наборе</p>
           <aside class="note">
@@ -44,21 +45,30 @@
     </section>
 
     <div class="container">
-      <div class="status" id="status" role="status">Загружаем данные…</div>
+      <div class="status" id="status" role="status">
+        <span class="visually-hidden">Загружаем данные…</span>
+        <div class="loading__grid" aria-hidden="true">
+          <div class="skeleton skeleton--figure"></div>
+          <div class="skeleton skeleton--figure"></div>
+          <div class="skeleton skeleton--figure"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Секция 2: три показателя -->
     <section class="section" aria-labelledby="figures-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Данные</p>
         <h2 class="section__title" id="figures-title">Типичные показатели набора</h2>
         <dl class="figures" id="figures"></dl>
       </div>
     </section>
 
     <!-- Секция 3: текст с фотографией -->
-    <section class="section" aria-labelledby="about-title">
-      <div class="container split">
+    <section class="section section--tint" aria-labelledby="about-title">
+      <div class="container split" data-aos="fade-up">
         <div>
+          <p class="section__eyebrow">О наборе</p>
           <h2 class="section__title" id="about-title">Что показывают данные фитнестрекеров</h2>
           <p class="section__text">Фитнестрекер записывает несколько простых показателей: сколько длилась тренировка, какой был пульс и сколько энергии, по оценке прибора, потрачено. В нашем наборе таких записей <span data-total>…</span>, и в каждой есть ещё возраст, пол, тип тренировки и уровень опыта. Мы не показываем отдельных людей: записи объединены в профили по типу тренировки и уровню опыта, а для каждого профиля считаются типичные значения — медиана и квартили. Например, расход калорий мы сравниваем с медианой по всему набору, а не с «нормой». Так видно, чем профили отличаются друг от друга и насколько похожи записи внутри одного профиля. Важно помнить, что данные учебные, поэтому все выводы относятся только к этому набору, а не к людям вообще.</p>
           <p class="section__text"><button class="button button--link" type="button" data-modal="metrics">Расшифровка показателей</button></p>
@@ -71,7 +81,8 @@
 
     <!-- Секция 4: три карточки профилей -->
     <section class="section" aria-labelledby="profiles-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Профили</p>
         <h2 class="section__title" id="profiles-title">Три самых многочисленных профиля</h2>
         <p class="section__text">Профиль — это тип тренировки и уровень опыта. Здесь показаны те, где больше всего записей. Остальные есть в каталоге.</p>
         <div class="catalog__grid" id="profiles"></div>
@@ -79,8 +90,9 @@
     </section>
 
     <!-- Секция 5: вопросы и ответы -->
-    <section class="section" aria-labelledby="faq-title">
-      <div class="container">
+    <section class="section section--tint" aria-labelledby="faq-title">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Вопросы</p>
         <h2 class="section__title" id="faq-title">Можно ли сравнивать себя с этими данными</h2>
         <div class="faq">
           <details class="faq__item">
@@ -105,8 +117,9 @@
 
     <!-- Секция 6: призыв -->
     <section class="section" aria-labelledby="cta-title">
-      <div class="container split">
+      <div class="container split" data-aos="fade-up">
         <div>
+          <p class="section__eyebrow">Дальше</p>
           <h2 class="section__title" id="cta-title">Перейдите к каталогу профилей</h2>
           <p class="section__text">Отфильтруйте профили по типу тренировки и уровню опыта, отсортируйте по расходу калорий и откройте карточку с подробными цифрами.</p>
           <div class="actions">
@@ -153,5 +166,15 @@
 
   <script src="js/modal.js"></script>
   <script src="js/index.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаёмся с классом no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>

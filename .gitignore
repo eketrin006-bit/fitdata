@@ -12,3 +12,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# Папки, которые создают среды разработки
+.screenshots/
+.trae-html-share-packages/

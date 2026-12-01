@@ -1,2 +1,1 @@
-.hero__title { font-size: 2rem; font-weight: 800; margin-bottom: var(--space-m); }
-@media (min-width: 768px) { .hero__title { font-size: 3rem; } }
+.hero__title { font-size: var(--fs-h1); font-weight: 800; margin-bottom: var(--space-m); }

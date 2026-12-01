@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -49,7 +50,7 @@
     <!-- Секция 1: первый экран -->
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">О данных</h1>
+        <h1 class="hero__title">О <span class="hero__accent">данных</span></h1>
         <p class="hero__lead">Здесь описано, откуда взяты данные, как они подготовлены и чем ограничены. Это важно прочитать до того, как делать выводы по графикам и таблицам.</p>
       </div>
     </section>
@@ -59,7 +60,8 @@
 
     <!-- Секция 2: источник и версия -->
     <section class="section" aria-labelledby="source-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Источник</p>
         <h2 class="section__title" id="source-title">Источник и версия набора</h2>
         <dl class="facts">
           <dt class="facts__term">Название</dt>
@@ -83,8 +85,9 @@
     </section>
 
     <!-- Секция 3: как готовили данные -->
-    <section class="section" aria-labelledby="prep-title">
-      <div class="container">
+    <section class="section section--tint" aria-labelledby="prep-title">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Подготовка</p>
         <h2 class="section__title" id="prep-title">Как готовили данные</h2>
         <h3 class="section__subtitle">Схема полей</h3>
         <div id="fields-table"></div>
@@ -103,7 +106,8 @@
 
     <!-- Секция 4: ограничения -->
     <section class="section" aria-labelledby="limits-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Ограничения</p>
         <h2 class="section__title" id="limits-title">Ограничения набора</h2>
         <ul class="list">
           <li class="list__item">Данные учебные: их происхождение не подтверждено проверяемым источником, и часть подобных наборов создаётся искусственно.</li>
@@ -117,8 +121,9 @@
     </section>
 
     <!-- Секция 5: глоссарий -->
-    <section class="section" aria-labelledby="glossary-title">
-      <div class="container">
+    <section class="section section--tint" aria-labelledby="glossary-title">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Словарь</p>
         <h2 class="section__title" id="glossary-title">Глоссарий</h2>
         <dl class="facts">
           <dt class="facts__term">Пульс покоя</dt>
@@ -147,10 +152,10 @@
 
     <!-- Секция 6: авторы, лицензии, источники изображений -->
     <section class="section" aria-labelledby="credits-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
         <h2 class="section__title" id="credits-title">Авторы, лицензии и источники</h2>
         <h3 class="section__subtitle">Авторы</h3>
-        <p class="section__text"><!-- TODO: впишите свои данные -->Автор работы: Якименко Екатерина, 301 группа, 2026г.. Курсовая работа по веб-дизайну.</p>
+        <p class="section__text">Автор работы: Якименко Екатерина, 301 группа, 2026г. Курсовая работа по веб-дизайну.</p>
         <h3 class="section__subtitle">Лицензии</h3>
         <ul class="list">
           <li class="list__item">Данные: Gym Members Exercise Dataset, автор Vala Khorasani, лицензия Apache 2.0. Данные очищены и агрегированы.</li>
@@ -159,11 +164,10 @@
           <li class="list__item">Схема пульса на странице «Показатели» нарисована автором работы.</li>
         </ul>
         <h3 class="section__subtitle">Источники изображений</h3>
-        <!-- TODO: для каждой фотографии впишите название, автора, ссылку и сервис -->
         <ul class="list">
-          <li class="list__item">Главная, первый экран (hero):  Alexandra Tran,  https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY , Unsplash.</li>
-          <li class="list__item">Главная, текст о данных (data): Andrea Piacquadio, https://images.pexels.com/photos/3767517/pexels-photo-3767517.jpeg, Pexels.</li>
-          <li class="list__item">Главная, призыв к каталогу (cta): Ivan S, https://images.pexels.com/photos/6648548/pexels-photo-6648548.jpeg,  Pexels.</li>
+        <li class="list__item">Главная, первый экран (hero): Alexandra Tran, <a href="https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY">фото на Unsplash</a>.</li>
+        <li class="list__item">Главная, текст о данных (data): Andrea Piacquadio, <a href="https://www.pexels.com/photo/3767517/">фото на Pexels</a>.</li>
+        <li class="list__item">Главная, призыв к каталогу (cta): Ivan S, <a href="https://www.pexels.com/photo/6648548/">фото на Pexels</a>.</li>
         </ul>
         <div class="actions">
           <a class="button" href="workouts.html">Перейти в каталог</a>
@@ -182,5 +186,15 @@
 
   <script src="js/modal.js"></script>
   <script src="js/about.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаётся класс no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>

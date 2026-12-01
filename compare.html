@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,15 +30,16 @@
     <!-- Секция 1: первый экран -->
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">Сравнение профилей</h1>
+        <h1 class="hero__title">Сравнение <span class="hero__accent">профилей</span></h1>
         <p class="hero__lead">Выберите два профиля тренировок и сравните их типичные значения: медианы, квартили и число записей. Сравнение показывает различия только внутри этого учебного набора и не является оценкой тренировок или рекомендацией.</p>
       </div>
     </section>
  <figure class="banner container">
   <img class="banner__img" src="images/compare960.webp" srcset="images/compare-480.webp 480w, images/compare-960.webp 960w" sizes="(min-width: 1120px) 1120px, 100vw" width="960" height="640" loading="lazy" alt="Девушка на беговой дорожке">
 </figure>
-<section class="section" aria-labelledby="howto-title">
-  <div class="container">
+<section class="section section--tint" aria-labelledby="howto-title">
+  <div class="container" data-aos="fade-up">
+    <p class="section__eyebrow">Инструкция</p>
     <h2 class="section__title" id="howto-title">Как читать сравнение</h2>
     <p class="section__text">Выберите два профиля, и сайт выстроит их показатели рядом: число записей, нижний квартиль, медиану и верхний квартиль для длительности, среднего пульса и расхода калорий. В последнем столбце показана разница второго профиля относительно первого в процентах. Знак «плюс» значит, что во втором профиле значение больше, «минус» — что меньше.</p>
     <p class="section__text">Смотрите не только на медианы, но и на квартили. Если «средние» интервалы двух профилей сильно пересекаются, это значит, что многие записи в них похожи, даже когда медианы немного отличаются. Если интервалы почти не пересекаются, профили заметно разделены по этому показателю.</p>
@@ -46,13 +48,20 @@
   </div>
 </section>
     <div class="container">
-      <div class="status" id="status" role="status">Загружаем данные…</div>
+      <div class="status" id="status" role="status">
+        <span class="visually-hidden">Загружаем данные…</span>
+        <div class="loading__grid" aria-hidden="true">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+        </div>
+      </div>
     </div>
 
     <div id="app" hidden>
       <!-- Секция 2: выбор двух профилей -->
       <section class="filters" aria-labelledby="choose-title">
-        <div class="container">
+        <div class="container" data-aos="fade-up">
           <h2 class="visually-hidden" id="choose-title">Выбор профилей</h2>
           <div class="filters__row">
             <div class="filters__field">
@@ -72,15 +81,17 @@
       <div id="result">
         <!-- Секция 3: таблица -->
         <section class="section" aria-labelledby="table-title">
-          <div class="container">
+          <div class="container" data-aos="fade-up">
+            <p class="section__eyebrow">Таблица</p>
             <h2 class="section__title" id="table-title">Таблица сравнения</h2>
             <div id="table-box"></div>
           </div>
         </section>
 
         <!-- Секция 4: пояснение различий -->
-        <section class="section" aria-labelledby="explain-title">
-          <div class="container">
+        <section class="section section--tint" aria-labelledby="explain-title">
+          <div class="container" data-aos="fade-up">
+            <p class="section__eyebrow">Различия</p>
             <h2 class="section__title" id="explain-title">Чем отличаются профили</h2>
             <p class="section__text" id="explain"></p>
             <p class="section__text"><button class="button button--link" type="button" data-modal="quartiles">Как читать квартили</button></p>
@@ -89,7 +100,8 @@
 
         <!-- Секция 5: ссылки на карточки -->
         <section class="section" aria-labelledby="links-title">
-          <div class="container">
+          <div class="container" data-aos="fade-up">
+            <p class="section__eyebrow">Дальше</p>
             <h2 class="section__title" id="links-title">Подробнее о профилях</h2>
             <div class="actions">
               <a class="button" id="link-a" href="workout.html"></a>
@@ -111,5 +123,15 @@
 
   <script src="js/modal.js"></script>
   <script src="js/compare.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаётся класс no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>

@@ -106,7 +106,7 @@
 
 ### Подготовка данных
 
-**Ноутбук Google Colab со всеми шагами очистки:** <!-- TODO: https://colab.research.google.com/github/ЛОГИН/РЕПОЗИТОРИЙ/blob/main/notebooks/prepare_data.ipynb --> [открыть в Colab](https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb)
+**Ноутбук Google Colab со всеми шагами очистки:** [Открыть в Colab](https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb)
 
 Исходный файл (`data/raw/gym_members_exercise_tracking.csv`, 65 КБ) лежит в репозитории, так как он значительно меньше 10 МБ. Все шаги выполняет один скрипт:
 
@@ -161,13 +161,12 @@ python scripts/prepare_data.py
 
 ## Источники изображений
 
-<!-- TODO: впишите данные для каждой фотографии -->
 
-| Файл | Название и автор | Ссылка | Сервис и лицензия |
+| Файл | Название и автор | Ссылка | Сервис |
 |---|---|---|---|
-| `images/hero-*.webp` | [название], [автор] | [ссылка] | [Unsplash / Pexels] |
-| `images/data-*.webp` | [название], [автор] | [ссылка] | [Unsplash / Pexels] |
-| `images/cta-*.webp` | [название], [автор] | [ссылка] | [Unsplash / Pexels] |
+| `images/hero-*.webp` | Alexandra Tran | https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY | Unsplash |
+| `images/data-*.webp` | Andrea Piacquadio | https://www.pexels.com/photo/3767517/ | Pexels |
+| `images/cta-*.webp` | Ivan S | https://www.pexels.com/photo/6648548/ | Pexels |
 
 Схема пульса на странице «Показатели» нарисована автором работы.
 
@@ -180,5 +179,4 @@ python scripts/prepare_data.py
 
 ## Автор
 
-<!-- TODO: впишите свои данные -->
-[ФИО], [группа], [год]. Курсовая работа по веб-дизайну.
+Якименко Екатерина, группа 301, 2026 год. Курсовая работа по веб-дизайну.

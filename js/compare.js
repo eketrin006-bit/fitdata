@@ -160,6 +160,8 @@ async function init() {
 
     status.hidden = true;
     $("app").hidden = false;
+    // Контейнер был скрыт при инициализации AOS — пересчитываем позиции для появления блоков
+    if (window.AOS) AOS.refresh();
     update();
   } catch (error) {
     console.error(error);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,7 +30,7 @@
     <!-- Секция 1: первый экран -->
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">Сравнить свою тренировку</h1>
+        <h1 class="hero__title">Сравнить <span class="hero__accent">свою тренировку</span></h1>
         <p class="hero__lead">Введите длительность и средний пульс или расход калорий своей тренировки, выберите профиль и посмотрите, где ваши значения расположены относительно типичных значений этого профиля в учебном наборе. Расчёт выполняется прямо в браузере.</p>
         <aside class="note">
           <h2 class="note__title">Это демонстрация</h2>
@@ -42,13 +43,21 @@
 </figure>
 
     <div class="container">
-      <div class="status" id="status" role="status">Загружаем данные…</div>
+      <div class="status" id="status" role="status">
+        <span class="visually-hidden">Загружаем данные…</span>
+        <div class="loading__grid" aria-hidden="true">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+        </div>
+      </div>
     </div>
 
     <div id="app" hidden>
       <!-- Секция 2: форма -->
       <section class="section" aria-labelledby="form-title">
-        <div class="container">
+        <div class="container" data-aos="fade-up">
+          <p class="section__eyebrow">Форма</p>
           <h2 class="section__title" id="form-title">Ваша тренировка</h2>
           <form class="form" id="form" novalidate autocomplete="off">
             <div class="form__field">
@@ -56,21 +65,24 @@
               <select class="form__control" id="profile"></select>
             </div>
             <div class="form__row">
-              <div class="form__field">
+              <div class="form__field form__field--range">
                 <label class="form__label" for="duration">Длительность, ч</label>
                 <input class="form__control" id="duration" type="text" inputmode="decimal" aria-describedby="hint-duration error-duration">
+                <input class="form__range" id="duration-range" type="range" min="0.1" max="6" step="0.05" value="0.1" aria-label="Ползунок: длительность, часов" aria-controls="duration">
                 <p class="form__hint" id="hint-duration">Обязательное поле, от 0,1 до 6 ч. Например, 1,25.</p>
                 <p class="form__error" id="error-duration" role="alert"></p>
               </div>
-              <div class="form__field">
+              <div class="form__field form__field--range">
                 <label class="form__label" for="bpm">Средний пульс, уд/мин</label>
                 <input class="form__control" id="bpm" type="text" inputmode="numeric" aria-describedby="hint-bpm error-bpm">
+                <input class="form__range" id="bpm-range" type="range" min="40" max="220" step="1" value="40" aria-label="Ползунок: средний пульс, уд/мин" aria-controls="bpm">
                 <p class="form__hint" id="hint-bpm">От 40 до 220 уд/мин.</p>
                 <p class="form__error" id="error-bpm" role="alert"></p>
               </div>
-              <div class="form__field">
+              <div class="form__field form__field--range">
                 <label class="form__label" for="calories">Расход калорий, ккал</label>
                 <input class="form__control" id="calories" type="text" inputmode="numeric" aria-describedby="hint-calories error-calories">
+                <input class="form__range" id="calories-range" type="range" min="50" max="5000" step="10" value="50" aria-label="Ползунок: расход калорий, ккал" aria-controls="calories">
                 <p class="form__hint" id="hint-calories">От 50 до 5000 ккал.</p>
                 <p class="form__error" id="error-calories" role="alert"></p>
               </div>
@@ -87,7 +99,8 @@
 
       <!-- Секция 3: результат -->
       <section class="section" id="result-section" aria-labelledby="result-title" hidden>
-        <div class="container">
+        <div class="container" data-aos="fade-up">
+          <p class="section__eyebrow">Результат</p>
           <h2 class="section__title" id="result-title">Результат</h2>
           <p class="section__text" id="result-lead" role="status"></p>
           <div id="result-scales"></div>
@@ -96,8 +109,9 @@
     </div>
 
     <!-- Секция 4: как получен результат -->
-    <section class="section" aria-labelledby="how-title">
-      <div class="container">
+    <section class="section section--tint" aria-labelledby="how-title">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Объяснение</p>
         <h2 class="section__title" id="how-title">Как получен результат и его ограничения</h2>
         <p class="section__text">Для выбранного профиля сайт берёт из набора нижний квартиль, медиану и верхний квартиль каждого показателя. Если ваше значение меньше нижнего квартиля, оно попадает в нижнюю четверть записей профиля; если больше верхнего — в верхнюю; между ними — в «среднюю» половину. Это простое сравнение: оно не учитывает ваш возраст, вес, пол и состояние здоровья, а набор данных учебный, поэтому результат нельзя считать оценкой тренировки или ориентиром для неё. Если записей в профиле меньше 30, сайт предупреждает, что значения ориентировочные.</p>
         <p class="section__text">Например, для тренировки продолжительностью 1,25 часа со средним пульсом 140 ударов в минуту введите 1,25 и 140. Калории можно не указывать, если вы их не знаете. Если значение выходит за пределы того, что встречается в наборе, сайт сообщит об этом отдельной фразой. Помните: форма не оценивает вашу тренировку и не даёт советов, она лишь показывает, где ваши числа лежат среди записей выбранного профиля.</p>
@@ -107,7 +121,8 @@
 
     <!-- Секция 5: ссылки на разделы -->
     <section class="section" aria-labelledby="links-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Дальше</p>
         <h2 class="section__title" id="links-title">Куда дальше</h2>
         <div class="actions">
           <a class="button" href="workouts.html">Каталог профилей</a>
@@ -128,5 +143,15 @@
 
   <script src="js/modal.js"></script>
   <script src="js/check.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаётся класс no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>
