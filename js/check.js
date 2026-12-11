@@ -11,6 +11,7 @@ const FIELDS = [
 
 const $ = (id) => document.getElementById(id);
 let data;
+let chart = null;
 
 const fmt = (v, d = 0) =>
   v == null ? "нет данных" : v.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -65,11 +66,103 @@ function readForm() {
   return ok ? values : null;
 }
 
+/* ---------- Ползунки рядом с полями ---------- */
+// Ползунок удобно двигать, а текстовое поле остаётся основным: значения синхронизируются.
+function formatValue(value, digits) {
+  return digits > 0 ? value.toFixed(digits).replace(".", ",") : String(value);
+}
+
+function bindRange(field) {
+  const input = $(field.id);
+  const range = $(`${field.id}-range`);
+  if (!input || !range) return;
+
+  range.addEventListener("input", () => {
+    input.value = formatValue(Number(range.value), field.digits);
+    setError(field.id, "");
+  });
+
+  input.addEventListener("input", () => {
+    const num = Number(input.value.trim().replace(",", "."));
+    if (Number.isFinite(num) && num >= field.min && num <= field.max) {
+      range.value = String(num);
+    }
+  });
+}
+
 /* ---------- Результат ---------- */
 function position(v, m) {
   if (v < m.q1) return "ниже: в нижней четверти записей профиля";
   if (v > m.q3) return "выше: в верхней четверти записей профиля";
   return "среднее: в средней половине записей профиля";
+}
+
+// Короткая словесная оценка положения значения внутри профиля (для текстового итога)
+function place(v, m) {
+  if (v < m.q1) return "в нижней четверти записей профиля";
+  if (v > m.q3) return "в верхней четверти записей профиля";
+  return "в средней половине записей профиля";
+}
+
+// Отклонение значения от медианы профиля в процентах
+function deviation(value, m) {
+  return ((value - m.median) / m.median) * 100;
+}
+
+/* ---------- Текстовый итог и график ---------- */
+// Текстовая интерпретация: собирается из тех же цифр, что и шкалы.
+function interpretation(group, values) {
+  const parts = FIELDS.filter((f) => values[f.key] !== undefined).map((f) => {
+    const m = group.metrics[f.key];
+    const o = data.overall[f.key];
+    const v = values[f.key];
+    const pct = deviation(v, m);
+    const dir =
+      Math.abs(pct) < 0.5
+        ? "совпадает с медианой профиля"
+        : `на ${fmt(Math.abs(pct))} % ${pct > 0 ? "выше" : "ниже"} медианы профиля`;
+    const outside = v < o.min || v > o.max ? " Значение выходит за пределы диапазона, встречающегося в наборе." : "";
+    return `${f.label.toLowerCase()} — ${dir}, ${place(v, m)}.${outside}`;
+  });
+  return `Итог по профилю «${group.name}»: ${parts.join(" ")} На столбцах ниже показано отклонение каждого значения от медианы профиля: столбец выше нуля — ваше значение выше медианы, ниже нуля — ниже. Это сравнение с учебным набором, а не оценка вашей тренировки.`;
+}
+
+// Столбцы: для каждого введённого показателя — отклонение от медианы профиля, %
+function drawChart(group, values) {
+  if (typeof Chart === "undefined") return;
+  const rows = FIELDS.filter((f) => values[f.key] !== undefined).map((f) => ({
+    label: `${f.label}, ${f.unit}`,
+    pct: deviation(values[f.key], group.metrics[f.key]),
+  }));
+  if (chart) chart.destroy();
+  chart = new Chart($("chart-check"), {
+    type: "bar",
+    data: {
+      labels: rows.map((r) => r.label),
+      datasets: [
+        {
+          label: "Отклонение от медианы профиля, %",
+          data: rows.map((r) => r.pct),
+          backgroundColor: rows.map((r) => (r.pct >= 0 ? "#4FB0A5" : "#1D3D47")),
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { title: { display: true, text: "Отклонение от медианы, %" } },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (c) => `${c.parsed.y > 0 ? "+" : ""}${fmt(c.parsed.y, 1)} % от медианы профиля`,
+          },
+        },
+      },
+    },
+  });
 }
 
 function buildResult(field, value, group) {
@@ -108,7 +201,11 @@ function showResult(group, values) {
   const nodes = FIELDS.filter((f) => values[f.key] !== undefined).map((f) => buildResult(f, values[f.key], group));
   $("result-lead").textContent = group.n < 30 ? `${lead} Записей меньше 30, поэтому значения ориентировочные.` : lead;
   $("result-scales").replaceChildren(...nodes);
+  $("result-interpretation").textContent = interpretation(group, values);
   $("result-section").hidden = false;
+  drawChart(group, values);
+  // Секция была скрыта при инициализации AOS — пересчитываем позиции для появления блока
+  if (window.AOS) AOS.refresh();
   $("result-section").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -120,6 +217,12 @@ async function init() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
 
+    if (typeof Chart !== "undefined") {
+      Chart.defaults.font.family = '"Open Sans", system-ui, sans-serif';
+      Chart.defaults.font.size = 14;
+      Chart.defaults.color = "#1D3D47";
+    }
+
     const select = $("profile");
     select.replaceChildren(
       ...data.groups.map((g) => {
@@ -130,6 +233,8 @@ async function init() {
     );
     const wanted = new URLSearchParams(location.search).get("id"); // в адресе только id профиля
     if (data.groups.some((g) => g.id === wanted)) select.value = wanted;
+
+    FIELDS.forEach(bindRange);
 
     $("form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -148,6 +253,8 @@ async function init() {
 
     status.hidden = true;
     $("app").hidden = false;
+    // Контейнер был скрыт при инициализации AOS — пересчитываем позиции для появления блоков
+    if (window.AOS) AOS.refresh();
   } catch (error) {
     console.error(error);
     status.classList.add("status--error");

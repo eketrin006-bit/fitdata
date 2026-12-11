@@ -1,5 +1,5 @@
 :root {
-  /* Палитра из задания */
+  /* Палитра из задания (значения не менялись) */
   --color-primary: #1D3D47;
   --color-secondary: #4FB0A5;
   --color-accent: #FF7A59;   /* только маркеры, крупные числа, кнопки с тёмным текстом */
@@ -11,9 +11,24 @@
   --font-heading: "Nunito", system-ui, sans-serif;
   --font-body: "Open Sans", system-ui, sans-serif;
 
+  /* Отступы */
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 2rem;
   --space-xl: 3rem;
-  --radius: 12px;
+  --space-2xl: 4.5rem;
+
+  /* Скругления */
+  --radius: 12px;     /* кнопки, поля */
+  --radius-l: 16px;   /* карточки, окна, врезки */
+
+  /* Типографика: размеры плавно меняются от телефона к компьютеру */
+  --fs-h1: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --fs-h2: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  /* Тени (оттенок основного цвета, не чёрный) */
+  --shadow-s: 0 1px 2px rgba(29, 61, 71, 0.08), 0 2px 8px rgba(29, 61, 71, 0.06);
+  --shadow-m: 0 4px 12px rgba(29, 61, 71, 0.10), 0 16px 40px rgba(29, 61, 71, 0.12);
 }

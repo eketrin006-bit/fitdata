@@ -15,6 +15,20 @@ const controls = {
   sort: $("sort"),
 };
 
+// Чипы типа и уровня: выбранное значение хранит активная кнопка
+function chipValue(container) {
+  const active = container.querySelector(".chips__item--active");
+  return active ? active.dataset.value : "";
+}
+
+function setChip(container, value) {
+  container.querySelectorAll(".chips__item").forEach((button) => {
+    const on = button.dataset.value === value;
+    button.classList.toggle("chips__item--active", on);
+    button.setAttribute("aria-pressed", String(on));
+  });
+}
+
 let groups = []; // сюда попадут 12 профилей из JSON
 let page = 1;    // текущая страница
 
@@ -44,14 +58,24 @@ function getVisible() {
   const [sortKey, sortDir] = controls.sort.value.split("-");
   const metric = sortKey === "calories" ? "calories_kcal" : "duration_h";
 
+  const type = chipValue(controls.type);
+  const level = chipValue(controls.level);
+
   return groups
-    .filter((g) => !controls.type.value || g.type === controls.type.value)
-    .filter((g) => !controls.level.value || String(g.level) === controls.level.value)
+    .filter((g) => !type || g.type === type)
+    .filter((g) => !level || String(g.level) === level)
     .filter((g) => g.name.toLowerCase().includes(query))
     .sort((a, b) => {
       const diff = a.metrics[metric].median - b.metrics[metric].median;
       return sortDir === "asc" ? diff : -diff;
     });
+}
+
+// Сердечко карточки: отражает текущее состояние избранного
+function syncCardFav(button, group) {
+  const on = window.FitFavorites ? window.FitFavorites.has(group.id) : false;
+  button.setAttribute("aria-pressed", String(on));
+  button.setAttribute("aria-label", `${on ? "Убрать из избранного" : "Добавить в избранное"}: ${group.name}`);
 }
 
 // Одна карточка из шаблона <template>
@@ -65,6 +89,11 @@ function createCard(g) {
   card.querySelector(".card__link").href = `workout.html?id=${encodeURIComponent(g.id)}`;
   const quick = card.querySelector("[data-quick]");
   if (quick) quick.dataset.quick = g.id; // кнопка «Быстрый просмотр»
+  const fav = card.querySelector("[data-fav]");
+  if (fav) {
+    fav.dataset.fav = g.id; // кнопка-сердечко
+    syncCardFav(fav, g);
+  }
   return card;
 }
 
@@ -143,14 +172,13 @@ function renderFromStart() {
 
 function resetFilters() {
   controls.search.value = "";
-  controls.type.value = "";
-  controls.level.value = "";
+  setChip(controls.type, "");
+  setChip(controls.level, "");
   controls.sort.value = "calories-desc";
   renderFromStart();
 }
 
 async function init() {
-  setStatus("loading", "Загружаем данные…");
   try {
     const response = await fetch(DATA_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -167,10 +195,47 @@ async function init() {
   }
 }
 
+// Клик по чипу выбирает значение типа или уровня
+function onChipClick(event) {
+  const button = event.target.closest(".chips__item");
+  if (!button) return;
+  setChip(event.currentTarget, button.dataset.value);
+  renderFromStart();
+}
+
 controls.search.addEventListener("input", renderFromStart);
-controls.type.addEventListener("change", renderFromStart);
-controls.level.addEventListener("change", renderFromStart);
+controls.type.addEventListener("click", onChipClick);
+controls.level.addEventListener("click", onChipClick);
 controls.sort.addEventListener("change", renderFromStart);
 $("reset").addEventListener("click", resetFilters);
+
+// Кнопка-сердечко в карточке: добавить или убрать профиль
+grid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-fav]");
+  if (!button) return;
+  const id = button.dataset.fav;
+  const group = groups.find((g) => g.id === id);
+  if (!group || !window.FitFavorites) return;
+
+  const result = window.FitFavorites.toggle(id);
+  if (result.full) {
+    if (window.FitToast) window.FitToast(`В избранном уже ${window.FitFavorites.LIMIT} профилей — это максимум.`);
+    return;
+  }
+  if (!result.ok) {
+    if (window.FitToast) window.FitToast("Не удалось сохранить: браузер не разрешает хранилище.");
+    return;
+  }
+  syncCardFav(button, group);
+  if (window.FitToast) window.FitToast(result.added ? "Профиль добавлен в избранное" : "Профиль удалён из избранного");
+});
+
+// Если избранное изменили в списке выше, обновляем сердечки карточек
+document.addEventListener("fitdata:favorites-changed", () => {
+  grid.querySelectorAll("[data-fav]").forEach((button) => {
+    const group = groups.find((g) => g.id === button.dataset.fav);
+    if (group) syncCardFav(button, group);
+  });
+});
 
 init();

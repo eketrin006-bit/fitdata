@@ -1,9 +1,12 @@
-// Список избранных профилей в каталоге. Читает localStorage (до 5 профилей), имена берёт из groups.json.
+// Избранное: хранится в localStorage (до 5 профилей), имена берутся из groups.json.
+// Здесь же живёт общая логика, которой пользуются кнопки-сердечки в карточках каталога.
 const FAV_KEY = "fitdata:favorites";
+const FAV_LIMIT = 5;
 
 const section = document.getElementById("favorites");
 const list = document.getElementById("favorites-list");
-let groups = [];
+// Имя не должно совпадать с catalog.js: скрипты делят одну глобальную область видимости
+let catalogGroups = [];
 
 function readFavs() {
   try {
@@ -17,19 +20,26 @@ function readFavs() {
 function writeFavs(ids) {
   try {
     localStorage.setItem(FAV_KEY, JSON.stringify(ids));
+    return true;
   } catch (error) {
     console.error(error);
+    return false;
   }
 }
 
-function render() {
+// Сообщаем карточкам, что избранное изменилось, чтобы обновить сердечки
+function notifyChanged() {
+  document.dispatchEvent(new CustomEvent("fitdata:favorites-changed"));
+}
+
+function renderList() {
   // Оставляем только профили, которые есть в данных
-  const ids = readFavs().filter((id) => groups.some((g) => g.id === id));
+  const ids = readFavs().filter((id) => catalogGroups.some((g) => g.id === id));
   section.hidden = ids.length === 0;
 
   list.replaceChildren(
     ...ids.map((id) => {
-      const group = groups.find((g) => g.id === id);
+      const group = catalogGroups.find((g) => g.id === id);
       const item = document.createElement("li");
       item.className = "favorites__item";
 
@@ -44,8 +54,8 @@ function render() {
       remove.textContent = "Убрать";
       remove.setAttribute("aria-label", `Убрать из избранного: ${group.name}`);
       remove.addEventListener("click", () => {
-        writeFavs(readFavs().filter((x) => x !== id));
-        render();
+        removeFav(id);
+        if (window.FitToast) window.FitToast("Профиль удалён из избранного");
       });
 
       item.append(link, remove);
@@ -54,14 +64,47 @@ function render() {
   );
 }
 
+// Добавить или убрать профиль. Возвращает {ok, added} либо {ok:false, full:true}
+function toggleFav(id) {
+  const ids = readFavs();
+  if (ids.includes(id)) {
+    if (!writeFavs(ids.filter((x) => x !== id))) return { ok: false };
+    renderList();
+    notifyChanged();
+    return { ok: true, added: false };
+  }
+  if (ids.length >= FAV_LIMIT) return { ok: false, full: true };
+  ids.push(id);
+  if (!writeFavs(ids)) return { ok: false };
+  renderList();
+  notifyChanged();
+  return { ok: true, added: true };
+}
+
+function removeFav(id) {
+  if (!writeFavs(readFavs().filter((x) => x !== id))) return false;
+  renderList();
+  notifyChanged();
+  return true;
+}
+
+// Общий доступ для карточек каталога
+window.FitFavorites = {
+  LIMIT: FAV_LIMIT,
+  has: (id) => readFavs().includes(id),
+  read: readFavs,
+  toggle: toggleFav,
+  remove: removeFav,
+};
+
 async function init() {
   try {
     const response = await fetch("data/groups.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    groups = (await response.json()).groups;
-    render();
+    catalogGroups = (await response.json()).groups;
+    renderList();
     // Если вернулись на страницу кнопкой «Назад», список нужно обновить
-    window.addEventListener("pageshow", render);
+    window.addEventListener("pageshow", renderList);
   } catch (error) {
     console.error(error); // каталог сам покажет сообщение об ошибке загрузки
   }

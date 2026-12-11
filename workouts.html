@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -29,7 +30,7 @@
     <!-- Секция 1: первый экран -->
     <section class="hero">
       <div class="container">
-        <h1 class="hero__title">Каталог профилей тренировок</h1>
+        <h1 class="hero__title">Каталог <span class="hero__accent">профилей</span> тренировок</h1>
         <p class="hero__lead">Профиль — это тип тренировки и уровень опыта. Для каждого показаны типичные (медианные) значения длительности, пульса и расхода калорий в этом наборе данных.</p>
         <label class="filters__label" for="search">Поиск по названию</label>
         <input class="filters__control" id="search" type="search" placeholder="Например, йога" autocomplete="off">
@@ -41,27 +42,27 @@
 
     <!-- Секция 2: фильтры и сортировка -->
     <section class="filters" aria-labelledby="filters-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
         <h2 class="visually-hidden" id="filters-title">Фильтры и сортировка</h2>
         <div class="filters__row">
           <div class="filters__field">
-            <label class="filters__label" for="type">Тип тренировки</label>
-            <select class="filters__control" id="type">
-              <option value="">Все типы</option>
-              <option value="Cardio">Кардио</option>
-              <option value="HIIT">HIIT</option>
-              <option value="Strength">Силовая</option>
-              <option value="Yoga">Йога</option>
-            </select>
+            <span class="filters__label" id="type-label">Тип тренировки</span>
+            <div class="chips" id="type" role="group" aria-labelledby="type-label">
+              <button class="chips__item chips__item--active" type="button" data-value="" aria-pressed="true">Все типы</button>
+              <button class="chips__item" type="button" data-value="Cardio" aria-pressed="false">Кардио</button>
+              <button class="chips__item" type="button" data-value="HIIT" aria-pressed="false">HIIT</button>
+              <button class="chips__item" type="button" data-value="Strength" aria-pressed="false">Силовая</button>
+              <button class="chips__item" type="button" data-value="Yoga" aria-pressed="false">Йога</button>
+            </div>
           </div>
           <div class="filters__field">
-            <label class="filters__label" for="level">Уровень опыта</label>
-            <select class="filters__control" id="level">
-              <option value="">Все уровни</option>
-              <option value="1">Начинающий</option>
-              <option value="2">Средний</option>
-              <option value="3">Продвинутый</option>
-            </select>
+            <span class="filters__label" id="level-label">Уровень опыта</span>
+            <div class="chips" id="level" role="group" aria-labelledby="level-label">
+              <button class="chips__item chips__item--active" type="button" data-value="" aria-pressed="true">Все уровни</button>
+              <button class="chips__item" type="button" data-value="1" aria-pressed="false">Начинающий</button>
+              <button class="chips__item" type="button" data-value="2" aria-pressed="false">Средний</button>
+              <button class="chips__item" type="button" data-value="3" aria-pressed="false">Продвинутый</button>
+            </div>
           </div>
           <div class="filters__field">
             <label class="filters__label" for="sort">Сортировка</label>
@@ -86,9 +87,17 @@
 
     <!-- Секция 3: сетка карточек (строится скриптом) -->
     <section class="catalog" aria-labelledby="catalog-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
         <h2 class="visually-hidden" id="catalog-title">Профили тренировок</h2>
-        <div class="status" id="status" role="status">Загружаем данные…</div>
+        <p class="section__eyebrow">Каталог</p>
+        <div class="status" id="status" role="status">
+          <span class="visually-hidden">Загружаем данные…</span>
+          <div class="loading__grid" aria-hidden="true">
+            <div class="skeleton skeleton--card"></div>
+            <div class="skeleton skeleton--card"></div>
+            <div class="skeleton skeleton--card"></div>
+          </div>
+        </div>
         <div class="catalog__grid" id="grid"></div>
         <nav class="pagination" id="pagination" aria-label="Страницы каталога" hidden></nav>
       </div>
@@ -96,15 +105,16 @@
 
     <!-- Секция 4: врезка -->
     <section class="note-section">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
         <aside class="note">
           <h2 class="note__title">Почему могут быть скрыты группы с малым числом записей</h2>
           <p class="note__text">В каталог попадают только профили, в которых не менее 30 записей: при меньшем числе медиана и квартили слишком сильно зависят от отдельных людей. В этом наборе порог проходят все 12 профилей, самый малочисленный — «Кардио, продвинутый уровень» — содержит 44 записи, поэтому ни одна группа не скрыта.</p>
         </aside>
       </div>
     </section>
-    <section class="section" aria-labelledby="howto-title">
-  <div class="container">
+    <section class="section section--tint" aria-labelledby="howto-title">
+  <div class="container" data-aos="fade-up">
+    <p class="section__eyebrow">Инструкция</p>
     <h2 class="section__title" id="howto-title">Как пользоваться каталогом</h2>
     <p class="section__text">Каталог собирает все профили тренировок из учебного набора. Профиль — это сочетание типа тренировки (кардио, HIIT, силовая или йога) и уровня опыта (начинающий, средний или продвинутый), поэтому всего их двенадцать. Чтобы найти нужный, введите часть названия в строку поиска или выберите тип и уровень в списках.</p>
     <p class="section__text">На каждой карточке показаны три медианных значения: расход калорий, длительность тренировки и средний пульс. Медиана — серединное значение профиля, поэтому редкие крайние записи на неё почти не влияют. Рядом указано число записей: чем их больше, тем надёжнее цифры. Сортировка помогает расположить профили от самого высокого расхода калорий к самому низкому или по длительности.</p>
@@ -112,7 +122,8 @@
   </div>
 </section>
     <section class="section" aria-labelledby="next-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Дальше</p>
         <h2 class="section__title" id="next-title">Что дальше</h2>
         <p class="section__text">Посмотрите, как показатели связаны между собой, сравните два профиля или сопоставьте с ними свою тренировку.</p>
         <div class="actions">
@@ -133,7 +144,12 @@
 
   <template id="card-template">
     <article class="card">
-      <h3 class="card__title"></h3>
+      <div class="card__head">
+        <h3 class="card__title"></h3>
+        <button class="card__fav" type="button" data-fav aria-pressed="false">
+          <svg class="fav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>
+        </button>
+      </div>
       <p class="card__meta"></p>
       <dl class="card__stats">
         <div class="card__stat card__stat--main">
@@ -155,7 +171,17 @@
   </template>
 
    <script src="js/modal.js"></script>
+  <script src="js/favorites.js"></script>
   <script src="js/catalog.js"></script>
-   <script src="js/favorites.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаётся класс no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>

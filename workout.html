@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,7 +28,14 @@
 
   <main>
     <div class="container">
-      <div class="status" id="status" role="status">Загружаем данные…</div>
+      <div class="status" id="status" role="status">
+        <span class="visually-hidden">Загружаем данные…</span>
+        <div class="loading__grid" aria-hidden="true">
+          <div class="skeleton skeleton--figure"></div>
+          <div class="skeleton skeleton--figure"></div>
+          <div class="skeleton skeleton--figure"></div>
+        </div>
+      </div>
     </div>
 
     <div id="profile" hidden>
@@ -45,7 +53,8 @@
 
       <!-- Секция 2: шкалы по квартилям -->
       <section class="section" aria-labelledby="scales-title">
-        <div class="container">
+        <div class="container" data-aos="fade-up">
+          <p class="section__eyebrow">Шкалы</p>
           <h2 class="section__title" id="scales-title">Где лежат значения профиля</h2>
           <p class="section__text">Серая полоса — весь диапазон значений в наборе. Цветной отрезок — «среднее»: половина записей профиля между нижним и верхним квартилем. Тёмная засечка — медиана. Значения ниже отрезка — «ниже», выше отрезка — «выше».</p>
           <p class="section__text">
@@ -57,8 +66,9 @@
       </section>
 
       <!-- Секция 3: пояснение и выводы -->
-      <section class="section" aria-labelledby="explain-title">
-        <div class="container">
+      <section class="section section--tint" aria-labelledby="explain-title">
+        <div class="container" data-aos="fade-up">
+          <p class="section__eyebrow">Разбор</p>
           <h2 class="section__title" id="explain-title">Как читать профиль</h2>
           <p class="section__text">Профиль объединяет участников набора с одним типом тренировки и одним уровнем опыта. Для каждого показателя мы считаем не среднее арифметическое, а медиану: это серединное значение, половина записей лежит ниже неё, половина выше. Среднее легко сдвигают редкие крайние случаи, медиана к ним устойчива. Нижний квартиль отделяет четверть самых низких значений, верхний — четверть самых высоких. Разница между ними показывает, насколько записи в профиле похожи друг на друга: чем она меньше, тем однороднее профиль. Данные учебные, поэтому сравнение относится только к этому набору и не является оценкой здоровья или рекомендацией по тренировкам.</p>
           <p class="section__text">Начните с главных цифр вверху страницы: это типичные значения профиля. Затем посмотрите на шкалы. Если цветной отрезок короткий, записи в профиле похожи друг на друга; если длинный, разброс большой, и медиана описывает профиль менее точно. Положение медианы внутри отрезка показывает, в какую сторону сдвинуты значения: ближе к нижнему или к верхнему краю. Блок «Похожие профили» помогает быстро сравнить соседние группы, а кнопка «В избранное» сохраняет профиль на этом устройстве, чтобы вернуться к нему из каталога.</p>
@@ -69,15 +79,17 @@
 
       <!-- Секция 4: похожие профили -->
       <section class="section" aria-labelledby="similar-title">
-        <div class="container">
+        <div class="container" data-aos="fade-up">
+          <p class="section__eyebrow">Рядом</p>
           <h2 class="section__title" id="similar-title">Похожие профили</h2>
           <div class="catalog__grid" id="similar"></div>
         </div>
       </section>
 
       <!-- Секция 5: избранное и переход к сравнению -->
-      <section class="section" aria-labelledby="next-title">
-        <div class="container">
+      <section class="section section--tint" aria-labelledby="next-title">
+        <div class="container" data-aos="fade-up">
+          <p class="section__eyebrow">Дальше</p>
           <h2 class="section__title" id="next-title">Что дальше</h2>
           <div class="actions">
             <button class="button" id="fav" type="button" aria-pressed="false">В избранное</button>
@@ -113,5 +125,15 @@
 
 <script src="js/modal.js"></script>
   <script src="js/workout.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаётся класс no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>

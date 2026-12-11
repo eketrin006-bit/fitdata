@@ -9,6 +9,16 @@ const METRICS = [
   { key: "avg_bpm", label: "Средний пульс", unit: "уд/мин", digits: 0 },
 ];
 
+// Иконки показателей (те же, что на главной)
+const ICONS = {
+  duration_h:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  avg_bpm:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>',
+  calories_kcal:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 1.2.8 2 1.8 2C11.6 9.5 12 6.5 12 3z"/></svg>',
+};
+
 const $ = (id) => document.getElementById(id);
 
 function fmt(value, digits = 0) {
@@ -53,29 +63,41 @@ function writeFavs(list) {
   }
 }
 
+// Сердечко-иконка для кнопки избранного
+const HEART_ICON =
+  '<svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>';
+
 function setupFavorite(group) {
   const button = $("fav");
   const message = $("fav-message");
 
+  button.innerHTML = `${HEART_ICON}<span class="button__label"></span>`;
+  const label = button.querySelector(".button__label");
+
   function refresh() {
     const on = readFavs().includes(group.id);
-    button.textContent = on ? "Убрать из избранного" : "В избранное";
+    label.textContent = on ? "Убрать из избранного" : "В избранное";
     button.setAttribute("aria-pressed", String(on));
   }
 
   button.addEventListener("click", () => {
     let list = readFavs();
     message.textContent = "";
-    if (list.includes(group.id)) {
+    const wasOn = list.includes(group.id);
+    if (wasOn) {
       list = list.filter((id) => id !== group.id);
     } else if (list.length >= FAV_LIMIT) {
       message.textContent = `В избранном уже ${FAV_LIMIT} профилей — это максимум. Откройте один из них и уберите из избранного.`;
+      if (window.FitToast) window.FitToast(`В избранном уже ${FAV_LIMIT} профилей — это максимум.`);
       return;
     } else {
       list.push(group.id);
     }
     if (!writeFavs(list)) {
       message.textContent = "Не удалось сохранить: браузер не разрешает хранилище.";
+      if (window.FitToast) window.FitToast("Не удалось сохранить: браузер не разрешает хранилище.");
+    } else if (window.FitToast) {
+      window.FitToast(wasOn ? "Профиль удалён из избранного" : "Профиль добавлен в избранное");
     }
     refresh();
   });
@@ -161,9 +183,11 @@ function render(data, group) {
   $("figures").replaceChildren(
     ...METRICS.map((m) => {
       const item = el("div", "figures__item");
+      const icon = el("span", "figures__icon");
+      icon.innerHTML = ICONS[m.key] || "";
       const value = el("dd", "figures__value", fmt(group.metrics[m.key].median, m.digits));
       value.append(" ", el("span", "figures__unit", m.unit));
-      item.append(el("dt", "figures__label", `Медиана: ${m.label.toLowerCase()}`), value);
+      item.append(icon, el("dt", "figures__label", `Медиана: ${m.label.toLowerCase()}`), value);
       return item;
     })
   );
@@ -176,6 +200,8 @@ function render(data, group) {
 
   $("status").hidden = true;
   $("profile").hidden = false;
+  // Контейнер был скрыт при инициализации AOS — пересчитываем позиции для появления блоков
+  if (window.AOS) AOS.refresh();
 }
 
 async function init() {

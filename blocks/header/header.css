@@ -1,4 +1,4 @@
-.header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-s); }
 .header__inner { display: flex; flex-direction: column; gap: var(--space-s); padding-top: var(--space-m); padding-bottom: var(--space-m); }
 @media (min-width: 768px) {
   .header__inner { flex-direction: row; align-items: center; justify-content: space-between; }

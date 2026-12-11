@@ -1,4 +1,13 @@
 // Главная: число записей, три типичных показателя и три самых многочисленных профиля.
+const ICONS = {
+  duration_h:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  avg_bpm:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.6 12 20 12 20z"/></svg>',
+  calories_kcal:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 1.2.8 2 1.8 2C11.6 9.5 12 6.5 12 3z"/></svg>',
+};
+
 const METRICS = [
   { key: "duration_h", label: "Длительность тренировки", unit: "ч", digits: 2 },
   { key: "avg_bpm", label: "Средний пульс", unit: "уд/мин", digits: 0 },
@@ -28,9 +37,12 @@ function renderFigures(summary) {
     ...METRICS.map((m) => {
       const s = summary.overall[m.key];
       const item = el("div", "figures__item");
+      const icon = el("span", "figures__icon");
+      icon.innerHTML = ICONS[m.key] || "";
       const value = el("dd", "figures__value", fmt(s.median, m.digits));
       value.append(" ", el("span", "figures__unit", m.unit));
       item.append(
+        icon,
         el("dt", "figures__label", `${m.label}, медиана`),
         value,
         el("dd", "figures__note", `Типичный диапазон: от ${fmt(s.q1, m.digits)} до ${fmt(s.q3, m.digits)} ${m.unit} (между квартилями)`)

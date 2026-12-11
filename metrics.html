@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="no-aos">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,7 +31,7 @@
     <section class="hero">
       <div class="container hero__inner">
         <div>
-          <h1 class="hero__title">Показатели и зависимости</h1>
+          <h1 class="hero__title">Показатели и <span class="hero__accent">зависимости</span></h1>
           <p class="hero__lead">Фитнестрекер — это браслет или часы с датчиками. Оптический датчик на запястье следит за пульсом, акселерометр считает движение, а по росту, весу и возрасту, которые вы вводите при настройке, прибор оценивает затраченную энергию. Затем тренировка попадает в журнал: длительность, средний пульс, калории. Именно такие записи собраны в нашем наборе. Расход калорий в трекере — оценка по формуле, а не прямое измерение, поэтому у разных приборов цифры могут отличаться. Сервис показывает только записанное в наборе и не даёт советов по тренировкам.</p>
         </div>
         <figure class="hero__figure">
@@ -48,12 +49,20 @@
 </figure>
 
     <div class="container">
-      <div class="status" id="status" role="status">Загружаем данные…</div>
+      <div class="status" id="status" role="status">
+        <span class="visually-hidden">Загружаем данные…</span>
+        <div class="loading__grid" aria-hidden="true">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--card"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Секция 2: диаграмма рассеяния -->
     <section class="section" aria-labelledby="scatter-title">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Связь</p>
         <h2 class="section__title" id="scatter-title">Длительность и расход калорий</h2>
         <div class="chart"><canvas id="chart-scatter" role="img" aria-label="Диаграмма рассеяния: длительность тренировки и расход калорий"></canvas></div>
         <p class="section__text" id="scatter-text"></p>
@@ -61,8 +70,9 @@
     </section>
 
     <!-- Секция 3: пульс по возрасту -->
-    <section class="section" aria-labelledby="bpm-title">
-      <div class="container">
+    <section class="section section--tint" aria-labelledby="bpm-title">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Возраст</p>
         <h2 class="section__title" id="bpm-title">Средний пульс по возрастным группам</h2>
         <div class="chart"><canvas id="chart-bpm" role="img" aria-label="Линейный график: медианный средний пульс по возрастным группам и типам тренировок"></canvas></div>
         <p class="section__text" id="bpm-text"></p>
@@ -74,7 +84,7 @@
 
     <!-- Секция 4: врезка -->
     <section class="note-section">
-      <div class="container">
+      <div class="container" data-aos="fade-up">
         <aside class="note">
           <h2 class="note__title">Что такое пульс покоя и максимальный пульс</h2>
           <p class="note__text">Пульс покоя — число ударов сердца в минуту в спокойном состоянии. Максимальный пульс — наибольшее значение, которое трекер зафиксировал за тренировку. В нашем наборе есть оба показателя: медиана пульса покоя равна <span id="resting">…</span> уд/мин, максимального — <span id="maxbpm">…</span> уд/мин. Сервис не использует их, чтобы оценивать нагрузку или подсказывать зоны.</p>
@@ -84,8 +94,9 @@
     </section>
 
     <!-- Секция 5: как читать графики и призыв -->
-    <section class="section" aria-labelledby="read-title">
-      <div class="container">
+    <section class="section section--tint" aria-labelledby="read-title">
+      <div class="container" data-aos="fade-up">
+        <p class="section__eyebrow">Как читать</p>
         <h2 class="section__title" id="read-title">Как читать эти графики</h2>
         <div class="catalog__grid">
           <article class="card">
@@ -120,5 +131,15 @@
   <script src="js/modal.js"></script>
   <script src="js/metrics.js"></script>
   <script src="js/metrics-bar.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Плавное появление блоков. Если AOS не загрузился (офлайн) — остаётся класс no-aos,
+    // и effects.css показывает все блоки без анимации.
+    if (window.AOS) {
+      document.documentElement.classList.remove("no-aos");
+      AOS.init({ duration: 600, easing: "ease-out-cubic", once: true, offset: 80 });
+    }
+  </script>
 </body>
 </html>
