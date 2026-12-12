@@ -1,0 +1,9 @@
+/* Навигационные плитки главной: сетка карточек-ссылок на разделы */
+.tiles {
+  display: grid;
+  gap: var(--space-m);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

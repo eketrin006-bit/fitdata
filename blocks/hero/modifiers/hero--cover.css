@@ -1,0 +1,24 @@
+/* Главная: первый экран во всю высоту с фотографией и затемнением */
+.hero--cover {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding: var(--space-2xl) 0;
+  background: var(--color-primary);
+  overflow: hidden;
+}
+@media (min-width: 768px) { .hero--cover { min-height: min(88vh, 760px); } }
+
+/* Мягкое пятно из effects.css на тёмном фоне не нужно */
+.hero--cover::before { display: none; }
+
+.hero--cover > .hero__bg { position: absolute; inset: 0; z-index: 0; }
+.hero--cover > .hero__overlay { position: absolute; inset: 0; z-index: 1; }
+.hero--cover > .hero__inner { position: relative; z-index: 2; grid-template-columns: minmax(0, 1fr); }
+
+/* Светлый текст поверх темного фото */
+.hero--cover .hero__title { color: #fff; }
+.hero--cover .hero__lead { color: rgba(255, 255, 255, 0.88); }
+.hero--cover .hero__count { color: #fff; }
+/* На тёмном фоне подсветка слова в заголовке не нужна */
+.hero--cover .hero__accent { background-image: none; }
