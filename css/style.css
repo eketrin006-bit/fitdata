@@ -65,6 +65,10 @@
 @import url("../blocks/hero/elements/hero__inner.css");
 @import url("../blocks/hero/elements/hero__figure.css");
 @import url("../blocks/hero/elements/hero__caption.css");
+@import url("../blocks/hero/elements/hero__content.css");
+@import url("../blocks/hero/elements/hero__bg.css");
+@import url("../blocks/hero/elements/hero__overlay.css");
+@import url("../blocks/hero/modifiers/hero--cover.css");
 @import url("../blocks/chart/chart.css");
 @import url("../blocks/table/table.css");
 @import url("../blocks/table/elements/table__head.css");
@@ -107,4 +111,15 @@
 @import url("../blocks/favorites/elements/favorites__item.css");
 @import url("../blocks/favorites/elements/favorites__link.css");
 @import url("../blocks/favorites/elements/favorites__remove.css");
+@import url("../blocks/tiles/tiles.css");
+@import url("../blocks/tiles/elements/tiles__item.css");
+@import url("../blocks/tiles/elements/tiles__link.css");
+@import url("../blocks/tiles/elements/tiles__icon.css");
+@import url("../blocks/tiles/elements/tiles__name.css");
+@import url("../blocks/tiles/elements/tiles__text.css");
+@import url("../blocks/steps/steps.css");
+@import url("../blocks/steps/elements/steps__item.css");
+@import url("../blocks/steps/elements/steps__num.css");
+@import url("../blocks/steps/elements/steps__name.css");
+@import url("../blocks/steps/elements/steps__text.css");
 @import url("effects.css");
