@@ -18,10 +18,10 @@
 
 | Страница | Скриншот |
 |---|---|
-| Главная | ![Главная](docs/screenshots/index.png) |
-| Каталог | ![Каталог](docs/screenshots/workouts.png) |
-| Показатели | ![Показатели](docs/screenshots/metrics.png) |
-| Мобильная версия (320 px) | ![Мобильная версия](docs/screenshots/mobile.png) |
+| Главная | ![Главная](images/screenshots/index.png) |
+| Каталог | ![Каталог](images/screenshots/workouts.png) |
+| Показатели | ![Показатели](images/screenshots/metrics.png) |
+| Мобильная версия (320 px) | ![Мобильная версия](images/screenshots/mobile.png) |
 
 ## Страницы
 
@@ -32,7 +32,7 @@
 | `workout.html?id=` | Карточка профиля: главные цифры, шкалы квартилей, выводы, похожие профили, избранное |
 | `metrics.html` | Графики Chart.js: диаграмма «длительность и калории» и пульс по возрастным группам |
 | `compare.html` | Сравнение двух профилей в таблице (на узком экране таблица превращается в карточки) |
-| `check.html` | Демо «Сравнить свою тренировку»: положение введённых значений относительно квартилей профиля |
+| `check.html` | Калькулятор «Своя тренировка»: положение введённых значений относительно квартилей профиля, столбчатая диаграмма отклонений от медианы и текстовый итог |
 | `about.html` | Источник и ограничения данных, схема полей, глоссарий, авторы и источники изображений |
 
 ## Возможности
@@ -41,7 +41,7 @@
 - Одна страница карточки для всех профилей: профиль выбирается по параметру адреса (`workout.html?id=yoga-1`).
 - Графики Chart.js: диаграмма рассеяния и линейный график.
 - Сравнение двух профилей: медианы, квартили, число записей и разница в процентах.
-- Форма сравнения своей тренировки с проверкой ввода. **Введённые значения нигде не сохраняются и не передаются.**
+- Калькулятор своей тренировки: проверка ввода, положение значений относительно квартилей профиля, столбчатая диаграмма отклонений от медианы (Chart.js) и текстовый итог. **Введённые значения нигде не сохраняются и не передаются.**
 - Четыре модальных окна: расшифровка показателей, как читать квартили, быстрый просмотр профиля, происхождение данных. Окна открываются кнопкой, закрываются по Esc и клику на фон, возвращают фокус на кнопку и размечены атрибутами ARIA (`role="dialog"`, `aria-modal`, `aria-labelledby`).
 - Избранное: до пяти профилей сохраняется в `localStorage`.
 - Данные загружаются через `fetch()` с индикатором загрузки и понятным сообщением об ошибке; пропуски выводятся как «нет данных».
@@ -60,23 +60,24 @@
 /
 ├── index.html, workouts.html, workout.html,
 │   metrics.html, compare.html, check.html, about.html
+├── blocks/                # блоки Nested БЭМ
+│   └── <block>/
+│       ├── <block>.css
+│       ├── elements/       # <block>__<element>.css
+│       └── modifiers/      # <block>--<modifier>.css
 ├── css/
 │   ├── style.css          # только подключения (@import) файлов блоков
-│   ├── base/              # CSS-переменные и базовые стили
-│   └── blocks/            # блоки Nested БЭМ
-│       └── <block>/
-│           ├── <block>.css
-│           ├── elements/   # <block>__<element>.css
-│           └── modifiers/  # <block>--<modifier>.css
-├── js/                    # catalog, workout, metrics, compare, check, index, about, modal
+│   ├── effects.css        # тени, отклик и анимации появления
+│   └── base/              # CSS-переменные и базовые стили
+├── js/                    # catalog, workout, metrics, compare, check, index, about, modal, ui
 ├── data/
 │   ├── records.json       # очищенные записи без идентификаторов
 │   ├── groups.json        # агрегаты по 12 профилям
 │   ├── summary.json       # общие значения и срезы
 │   └── raw/               # исходный CSV (65 КБ)
 ├── images/                # изображения WebP (480 и 960 px)
+│   └── screenshots/       # скриншоты страниц для README
 ├── notebooks/prepare_data.ipynb   # ноутбук Google Colab с шагами подготовки данных
-├── scripts/prepare_data.py        # тот же скрипт для запуска локально
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -84,7 +85,7 @@
 
 ### Организация стилей (Nested БЭМ)
 
-Имена классов строятся по схеме `block__element--modifier`. Каждый блок лежит в своей папке `css/blocks/<block>/`, элементы и модификаторы — в подпапках `elements/` и `modifiers/`. Общий `css/style.css` подключает все файлы через `@import`. Цвета, шрифты и отступы заданы в CSS-переменных (`css/base/variables.css`).
+Имена классов строятся по схеме `block__element--modifier`. Каждый блок лежит в своей папке `blocks/<block>/`, элементы и модификаторы — в подпапках `elements/` и `modifiers/`. Общий `css/style.css` подключает все файлы через `@import`. Цвета, шрифты и отступы заданы в CSS-переменных (`css/base/variables.css`).
 
 Палитра: `#1D3D47` (основной), `#4FB0A5` (дополнительный), `#FF7A59` (акцентный, только для маркеров, крупных чисел и кнопок с тёмным текстом), `#F5FAF9` (фон).
 
@@ -106,14 +107,9 @@
 
 ### Подготовка данных
 
-**Ноутбук Google Colab со всеми шагами очистки:** [Открыть в Colab](https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb)
+**Ноутбук Google Colab со всеми шагами очистки:** https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb
 
-Исходный файл (`data/raw/gym_members_exercise_tracking.csv`, 65 КБ) лежит в репозитории, так как он значительно меньше 10 МБ. Все шаги выполняет один скрипт:
-
-```
-pip install pandas numpy
-python scripts/prepare_data.py
-```
+Исходный файл (`data/raw/gym_members_exercise_tracking.csv`, 65 КБ) лежит в репозитории, так как он значительно меньше 10 МБ. Все шаги подготовки выполняет ноутбук [`notebooks/prepare_data.ipynb`](notebooks/prepare_data.ipynb): он читает исходный CSV и сохраняет готовые JSON в папку `data/`.
 
 1. **Загрузка и проверка.** 973 строки, 15 столбцов. Пропусков нет, полных дубликатов нет. Столбцы переименованы в короткие латинские имена, единицы измерения сохранены в названиях.
 2. **Проверка значений.** Четыре типа тренировки (Cardio, HIIT, Strength, Yoga), три уровня опыта (1 — начинающий, 2 — средний, 3 — продвинутый). Индекс массы тела в наборе совпадает с формулой вес / рост² (максимальное расхождение 0,005).
@@ -133,16 +129,6 @@ python scripts/prepare_data.py
 
 Единицы измерения: длительность — часы, пульс — удары в минуту, расход калорий — ккал, вес — килограммы, рост — метры.
 
-## Как запустить локально
-
-Страницы загружают JSON через `fetch()`, поэтому открывать файлы двойным щелчком нельзя: нужен локальный сервер.
-
-1. Установите [Visual Studio Code](https://code.visualstudio.com/) и расширение **Live Server**.
-2. Откройте папку проекта в VS Code.
-3. Нажмите правой кнопкой на `index.html` и выберите **Open with Live Server**.
-
-Все пути в проекте относительные, поэтому сайт одинаково работает локально и на GitHub Pages.
-
 ## Доступность и проверка
 
 - Семантические теги, один `h1` на странице, последовательная иерархия заголовков.
@@ -150,23 +136,14 @@ python scripts/prepare_data.py
 - Управление с клавиатуры, видимый фокус, подписи у всех полей формы, сообщения об ошибках с `role="alert"`.
 - Таблицы на узком экране превращаются в карточки, поля формы встают в один столбец.
 
-Результаты проверки (заполнить после тестирования):
-
-- [ ] Ширины 1280, 768 и 320 px
-- [ ] Браузеры: Chrome, Firefox и Safari
-- [ ] Валидатор HTML (validator.w3.org) и CSS (jigsaw.w3.org/css-validator)
-- [ ] Lighthouse (доступность, производительность)
-- [ ] Контраст (WebAIM Contrast Checker)
-- [ ] Сайт проверен по опубликованной ссылке, а не локально
-
 ## Источники изображений
 
 
 | Файл | Название и автор | Ссылка | Сервис |
 |---|---|---|---|
-| `images/hero-*.webp` | Alexandra Tran | https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY | Unsplash |
-| `images/data-*.webp` | Andrea Piacquadio | https://www.pexels.com/photo/3767517/ | Pexels |
-| `images/cta-*.webp` | Ivan S | https://www.pexels.com/photo/6648548/ | Pexels |
+| `images/hero-*.webp` |  Alexandra Tran,  https://unsplash.com/photos blue-and-black-nike-athletic-shoes-fS3tGOkp0xY , Unsplash. |
+| `images/data-*.webp` | Andrea Piacquadio, https://images.pexels.com/photos/3767517/pexels-photo-3767517.jpeg, Pexels. |
+| `images/cta-*.webp` | Ivan S, https://images.pexels.com/photos/6648548/pexels-photo-6648548.jpeg,  Pexels.|
 
 Схема пульса на странице «Показатели» нарисована автором работы.
 
