@@ -138,12 +138,18 @@
 
 ## Источники изображений
 
+Фотографии взяты на Pexels и Unsplash и используются по их лицензиям. Для каждой страницы хранится уменьшенная копия в WebP в двух размерах: 480 и 960 px по ширине.
 
-| Файл | Название и автор | Ссылка | Сервис |
+| Файл | Автор | Ссылка | Сервис |
 |---|---|---|---|
-| `images/hero-*.webp` |  Alexandra Tran,  https://unsplash.com/photos blue-and-black-nike-athletic-shoes-fS3tGOkp0xY , Unsplash. |
-| `images/data-*.webp` | Andrea Piacquadio, https://images.pexels.com/photos/3767517/pexels-photo-3767517.jpeg, Pexels. |
-| `images/cta-*.webp` | Ivan S, https://images.pexels.com/photos/6648548/pexels-photo-6648548.jpeg,  Pexels.|
+| `images/hero-*.webp` | Alexandra Tran | https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY | Unsplash |
+| `images/data-*.webp` | Andrea Piacquadio | https://www.pexels.com/photo/3767517/ | Pexels |
+| `images/cta-*.webp` | Ivan S | https://www.pexels.com/photo/6648548/ | Pexels |
+| `images/about-*.webp` | Tima Miroshnichenko | https://www.pexels.com/ru-ru/photo/5327451/ | Pexels |
+| `images/metrics-*.webp` | Ahmed Akeri | https://www.pexels.com/ru-ru/photo/19961775/ | Pexels |
+| `images/check-*.webp` | Ketut Subiyanto | https://www.pexels.com/ru-ru/photo/4429155/ | Pexels |
+| `images/compare-*.webp` | Anna Svets | https://www.pexels.com/ru-ru/photo/5262862/ | Pexels |
+| `images/catalog-*.webp` | Towfiqu Barbhuiya | https://www.pexels.com/ru-ru/photo/8680596/ | Pexels |
 
 Схема пульса на странице «Показатели» нарисована автором работы.
 
