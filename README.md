@@ -147,7 +147,7 @@
 | `images/cta-*.webp` | Ivan S | https://www.pexels.com/photo/6648548/ | Pexels |
 | `images/about-*.webp` | Tima Miroshnichenko | https://www.pexels.com/ru-ru/photo/5327451/ | Pexels |
 | `images/metrics-*.webp` | Ahmed Akeri | https://www.pexels.com/ru-ru/photo/19961775/ | Pexels |
-| `images/check-*.webp` | Ketut Subiyanto | https://www.pexels.com/ru-ru/photo/4429155/ | Pexels |
+| `images/check-*.webp` | Anna Shvets | https://www.pexels.com/ru-ru/photo/5262861/ | Pexels |
 | `images/compare-*.webp` | Anna Svets | https://www.pexels.com/ru-ru/photo/5262862/ | Pexels |
 | `images/catalog-*.webp` | Towfiqu Barbhuiya | https://www.pexels.com/ru-ru/photo/8680596/ | Pexels |
 
