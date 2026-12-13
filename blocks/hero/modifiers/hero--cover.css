@@ -3,18 +3,25 @@
   position: relative;
   display: grid;
   align-items: center;
-  padding: var(--space-2xl) 0;
-  background: var(--color-primary);
+  padding: var(--space-l) 0;
+  background: #141414;
   overflow: hidden;
 }
-@media (min-width: 768px) { .hero--cover { min-height: min(88vh, 760px); } }
+@media (min-width: 768px) { .hero--cover { min-height: 0; } }
 
 /* Мягкое пятно из effects.css на тёмном фоне не нужно */
 .hero--cover::before { display: none; }
 
-.hero--cover > .hero__bg { position: absolute; inset: 0; z-index: 0; }
+.hero--cover .hero__bg { position: absolute; inset: 0; z-index: 0; }
 .hero--cover > .hero__overlay { position: absolute; inset: 0; z-index: 1; }
 .hero--cover > .hero__inner { position: relative; z-index: 2; grid-template-columns: minmax(0, 1fr); }
+
+.hero--cover .hero__bg { object-position: 72% center; }
+/* Обёртка picture не должна ограничивать фон */
+.hero--cover > picture { position: static; }
+
+/* Отступ между кнопкой и примечанием */
+.hero--cover .actions { margin-bottom: var(--space-l); }
 
 /* Светлый текст поверх темного фото */
 .hero--cover .hero__title { color: #fff; }

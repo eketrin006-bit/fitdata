@@ -142,7 +142,7 @@
 
 | Файл | Автор | Ссылка | Сервис |
 |---|---|---|---|
-| `images/hero-*.webp` | Alexandra Tran | https://unsplash.com/photos/blue-and-black-nike-athletic-shoes-fS3tGOkp0xY | Unsplash |
+| `images/hero-watch-*.webp` | Alfin Auzikri | https://www.pexels.com/ru-ru/photo/6846257/ | Pexels |
 | `images/data-*.webp` | Andrea Piacquadio | https://www.pexels.com/photo/3767517/ | Pexels |
 | `images/cta-*.webp` | Ivan S | https://www.pexels.com/photo/6648548/ | Pexels |
 | `images/about-*.webp` | Tima Miroshnichenko | https://www.pexels.com/ru-ru/photo/5327451/ | Pexels |
@@ -156,7 +156,7 @@
 ## Лицензии
 
 - Код проекта: MIT (файл `LICENSE`).
-- Данные: Apache 2.0 (Vala Khorasani, Kaggle).
+- Данные: Apache 2.0 (Vala Khorasani, Kaggle), подробнее в `DATA_LICENSE.md`.
 - Chart.js: MIT.
 - Шрифты Nunito и Open Sans: SIL Open Font License (Google Fonts).
 

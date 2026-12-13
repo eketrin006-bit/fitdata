@@ -29,7 +29,10 @@
   <main>
     <!-- Секция 1: первый экран -->
     <section class="hero hero--cover">
-      <img class="hero__bg" src="images/hero-960.webp" srcset="images/hero-480.webp 480w, images/hero-960.webp 960w" sizes="100vw" width="960" height="640" alt="" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/hero-watch-mobile.webp">
+        <img class="hero__bg" src="images/hero-watch-1700.webp" srcset="images/hero-watch-800.webp 800w, images/hero-watch-1700.webp 1700w" sizes="100vw" width="1700" height="870" alt="" fetchpriority="high">
+      </picture>
       <span class="hero__overlay" aria-hidden="true"></span>
       <div class="container hero__inner">
         <div class="hero__content">
