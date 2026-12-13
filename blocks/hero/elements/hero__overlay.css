@@ -1,4 +1,5 @@
-/* Затемнение фотографии, чтобы текст оставался читаемым */
-.hero__overlay {
-  background: linear-gradient(115deg, rgba(29, 61, 71, 0.94) 0%, rgba(29, 61, 71, 0.78) 48%, rgba(29, 61, 71, 0.42) 100%);
+/* Лёгкое тёмное затемнение: фото само тёмное, синий слой не нужен */
+.hero__overlay { background: rgba(10, 12, 14, 0.5); }
+@media (min-width: 768px) {
+  .hero__overlay { background: linear-gradient(90deg, rgba(10, 12, 14, 0.6) 0%, rgba(10, 12, 14, 0.35) 55%, rgba(10, 12, 14, 0) 75%); }
 }
