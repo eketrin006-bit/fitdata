@@ -32,7 +32,7 @@
 | `workout.html?id=` | Карточка профиля: главные цифры, шкалы квартилей, выводы, похожие профили, избранное |
 | `metrics.html` | Графики Chart.js: диаграмма «длительность и калории» и пульс по возрастным группам |
 | `compare.html` | Сравнение двух профилей в таблице (на узком экране таблица превращается в карточки) |
-| `check.html` | Калькулятор «Своя тренировка»: положение введённых значений относительно квартилей профиля, столбчатая диаграмма отклонений от медианы и текстовый итог |
+| `check.html` | Демо «Сравнить свою тренировку»: положение введённых значений относительно квартилей профиля |
 | `about.html` | Источник и ограничения данных, схема полей, глоссарий, авторы и источники изображений |
 
 ## Возможности
@@ -41,7 +41,7 @@
 - Одна страница карточки для всех профилей: профиль выбирается по параметру адреса (`workout.html?id=yoga-1`).
 - Графики Chart.js: диаграмма рассеяния и линейный график.
 - Сравнение двух профилей: медианы, квартили, число записей и разница в процентах.
-- Калькулятор своей тренировки: проверка ввода, положение значений относительно квартилей профиля, столбчатая диаграмма отклонений от медианы (Chart.js) и текстовый итог. **Введённые значения нигде не сохраняются и не передаются.**
+- Форма сравнения своей тренировки с проверкой ввода. **Введённые значения нигде не сохраняются и не передаются.**
 - Четыре модальных окна: расшифровка показателей, как читать квартили, быстрый просмотр профиля, происхождение данных. Окна открываются кнопкой, закрываются по Esc и клику на фон, возвращают фокус на кнопку и размечены атрибутами ARIA (`role="dialog"`, `aria-modal`, `aria-labelledby`).
 - Избранное: до пяти профилей сохраняется в `localStorage`.
 - Данные загружаются через `fetch()` с индикатором загрузки и понятным сообщением об ошибке; пропуски выводятся как «нет данных».
@@ -50,7 +50,6 @@
 
 - HTML5 (семантические теги), CSS (mobile-first, Nested БЭМ), JavaScript без фреймворков.
 - [Chart.js](https://www.chartjs.org/) 4.4.1 (подключается с CDN jsDelivr).
-- [AOS](https://github.com/michalsnik/aos) 2.3.4 — анимации появления (CDN unpkg).
 - Шрифты Nunito (заголовки) и Open Sans (основной текст) из Google Fonts.
 - Python 3 с pandas и numpy для подготовки данных (скрипт и ноутбук Google Colab).
 - Git и GitHub, публикация на GitHub Pages.
@@ -61,33 +60,31 @@
 /
 ├── index.html, workouts.html, workout.html,
 │   metrics.html, compare.html, check.html, about.html
-├── blocks/                # блоки Nested БЭМ
-│   └── <block>/
-│       ├── <block>.css
-│       ├── elements/       # <block>__<element>.css
-│       └── modifiers/      # <block>--<modifier>.css
 ├── css/
 │   ├── style.css          # только подключения (@import) файлов блоков
-│   ├── effects.css        # тени, отклик и анимации появления
-│   └── base/              # CSS-переменные и базовые стили
-├── js/                    # catalog, workout, metrics, compare, check, index, about, modal, ui
+│   ├── base/              # CSS-переменные и базовые стили
+│   └── blocks/            # блоки Nested БЭМ
+│       └── <block>/
+│           ├── <block>.css
+│           ├── elements/   # <block>__<element>.css
+│           └── modifiers/  # <block>--<modifier>.css
+├── js/                    # catalog, workout, metrics, compare, check, index, about, modal
 ├── data/
 │   ├── records.json       # очищенные записи без идентификаторов
 │   ├── groups.json        # агрегаты по 12 профилям
 │   ├── summary.json       # общие значения и срезы
 │   └── raw/               # исходный CSV (65 КБ)
-├── images/                # изображения WebP
-│   └── screenshots/       # скриншоты страниц для README
+├── images/                # изображения WebP (480 и 960 px)
 ├── notebooks/prepare_data.ipynb   # ноутбук Google Colab с шагами подготовки данных
+├── scripts/prepare_data.py        # тот же скрипт для запуска локально
 ├── .gitignore
 ├── LICENSE
-├── DATA_LICENSE.md
 └── README.md
 ```
 
 ### Организация стилей (Nested БЭМ)
 
-Имена классов строятся по схеме `block__element--modifier`. Каждый блок лежит в своей папке `blocks/<block>/`, элементы и модификаторы — в подпапках `elements/` и `modifiers/`. Общий `css/style.css` подключает все файлы через `@import`. Цвета, шрифты и отступы заданы в CSS-переменных (`css/base/variables.css`).
+Имена классов строятся по схеме `block__element--modifier`. Каждый блок лежит в своей папке `css/blocks/<block>/`, элементы и модификаторы — в подпапках `elements/` и `modifiers/`. Общий `css/style.css` подключает все файлы через `@import`. Цвета, шрифты и отступы заданы в CSS-переменных (`css/base/variables.css`).
 
 Палитра: `#1D3D47` (основной), `#4FB0A5` (дополнительный), `#FF7A59` (акцентный, только для маркеров, крупных чисел и кнопок с тёмным текстом), `#F5FAF9` (фон).
 
@@ -95,17 +92,7 @@
 
 Концепция: энергичный, но спокойный дизайн с крупными числами, шкалами и диаграммами на светлом фоне и большим количеством свободного места. Прототипы всех страниц нарисованы для ширин 1280, 768 и 320 px.
 
-**Прототипы:** папка [`docs/prototypes/`](docs/prototypes/).
-
-| Страница | 1280 px | 768 px | 320 px |
-|---|---|---|---|
-| Главная | [открыть](docs/prototypes/01-glavnaya-1280.svg) | [открыть](docs/prototypes/01-glavnaya-768.svg) | [открыть](docs/prototypes/01-glavnaya-320.svg) |
-| Каталог | [открыть](docs/prototypes/02-katalog-1280.svg) | [открыть](docs/prototypes/02-katalog-768.svg) | [открыть](docs/prototypes/02-katalog-320.svg) |
-| Профиль | [открыть](docs/prototypes/03-profil-1280.svg) | [открыть](docs/prototypes/03-profil-768.svg) | [открыть](docs/prototypes/03-profil-320.svg) |
-| Показатели | [открыть](docs/prototypes/04-pokazateli-1280.svg) | [открыть](docs/prototypes/04-pokazateli-768.svg) | [открыть](docs/prototypes/04-pokazateli-320.svg) |
-| Сравнение | [открыть](docs/prototypes/05-sravnenie-1280.svg) | [открыть](docs/prototypes/05-sravnenie-768.svg) | [открыть](docs/prototypes/05-sravnenie-320.svg) |
-| Своя тренировка | [открыть](docs/prototypes/06-svoya-trenirovka-1280.svg) | [открыть](docs/prototypes/06-svoya-trenirovka-768.svg) | [открыть](docs/prototypes/06-svoya-trenirovka-320.svg) |
-| О данных | [открыть](docs/prototypes/07-o-dannyh-1280.svg) | [открыть](docs/prototypes/07-o-dannyh-768.svg) | [открыть](docs/prototypes/07-o-dannyh-320.svg) |
+**Прототипы:** <!-- TODO: вставьте ссылку на прототипы или укажите папку с файлами, например docs/prototypes/ --> [ссылка или папка]
 
 Шрифты: Nunito (заголовки), Open Sans (основной текст). Цвета и размеры зафиксированы в CSS-переменных (`css/base/variables.css`).
 
@@ -119,9 +106,14 @@
 
 ### Подготовка данных
 
-**Ноутбук Google Colab со всеми шагами очистки:** https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb
+**Ноутбук Google Colab со всеми шагами очистки:** (https://colab.research.google.com/github/eketrin006-bit/fitdata/blob/main/notebooks/prepare_data.ipynb)
 
-Исходный файл (`data/raw/gym_members_exercise_tracking.csv`, 65 КБ) лежит в репозитории, так как он значительно меньше 10 МБ. Все шаги подготовки выполняет ноутбук [`notebooks/prepare_data.ipynb`](notebooks/prepare_data.ipynb): он читает исходный CSV и сохраняет готовые JSON в папку `data/`.
+Исходный файл (`data/raw/gym_members_exercise_tracking.csv`, 65 КБ) лежит в репозитории, так как он значительно меньше 10 МБ. Все шаги выполняет один скрипт:
+
+```
+pip install pandas numpy
+python scripts/prepare_data.py
+```
 
 1. **Загрузка и проверка.** 973 строки, 15 столбцов. Пропусков нет, полных дубликатов нет. Столбцы переименованы в короткие латинские имена, единицы измерения сохранены в названиях.
 2. **Проверка значений.** Четыре типа тренировки (Cardio, HIIT, Strength, Yoga), три уровня опыта (1 — начинающий, 2 — средний, 3 — продвинутый). Индекс массы тела в наборе совпадает с формулой вес / рост² (максимальное расхождение 0,005).
@@ -150,28 +142,22 @@
 
 ## Источники изображений
 
-Фотографии взяты на Pexels и Unsplash и используются по их лицензиям. Для каждой страницы хранится уменьшенная копия в WebP в двух размерах: 480 и 960 px по ширине (для первого экрана главной — 800 и 1700 px и отдельный вертикальный вариант для телефонов).
 
-| Файл | Автор | Ссылка | Сервис |
+| Файл | Название и автор | Ссылка | Сервис |
 |---|---|---|---|
-| `images/hero-watch-*.webp` | Alfin Auzikri | https://www.pexels.com/ru-ru/photo/6846257/ | Pexels |
-| `images/data-*.webp` | Andrea Piacquadio | https://www.pexels.com/photo/3767517/ | Pexels |
-| `images/cta-*.webp` | Ivan S | https://www.pexels.com/photo/6648548/ | Pexels |
-| `images/about-*.webp` | Tima Miroshnichenko | https://www.pexels.com/ru-ru/photo/5327451/ | Pexels |
-| `images/metrics-*.webp` | Ahmed Akeri | https://www.pexels.com/ru-ru/photo/19961775/ | Pexels |
-| `images/check-*.webp` | Anna Shvets | https://www.pexels.com/ru-ru/photo/5262861/ | Pexels |
-| `images/compare-*.webp` | Anna Shvets | https://www.pexels.com/ru-ru/photo/5262862/ | Pexels |
-| `images/catalog-*.webp` | Towfiqu Barbhuiya | https://www.pexels.com/ru-ru/photo/8680596/ | Pexels |
+| `images/hero-*.webp` |  Alexandra Tran,  https://unsplash.com/photos blue-and-black-nike-athletic-shoes-fS3tGOkp0xY , Unsplash. |
+| `images/data-*.webp` | Andrea Piacquadio, https://images.pexels.com/photos/3767517/pexels-photo-3767517.jpeg, Pexels. |
+| `images/cta-*.webp` | Ivan S, https://images.pexels.com/photos/6648548/pexels-photo-6648548.jpeg,  Pexels.|
 
 Схема пульса на странице «Показатели» нарисована автором работы.
 
 ## Лицензии
 
 - Код проекта: MIT (файл `LICENSE`).
-- Данные: Apache 2.0 (Vala Khorasani, Kaggle), подробнее в `DATA_LICENSE.md`.
-- Chart.js и AOS: MIT.
+- Данные: Apache 2.0 (Vala Khorasani, Kaggle).
+- Chart.js: MIT.
 - Шрифты Nunito и Open Sans: SIL Open Font License (Google Fonts).
 
 ## Автор
 
-Якименко Екатерина, группа 301, 2026 год. Курсовая работа по веб-дизайну.
+Якименко Екатерина група 301, 2026 год. Курсовая работа по веб-дизайну.
