@@ -14,7 +14,7 @@
 <body>
   <header class="header">
     <div class="container header__inner">
-      <a class="header__logo" href="index.html">FitData</a>
+      <a class="header__logo" href="index.html"><img class="header__logo-img" src="images/logo/logo.svg" alt="FitData — на главную" width="120" height="32"></a>
       <nav class="header__nav" aria-label="Основная навигация">
         <a class="header__link header__link--current" href="index.html" aria-current="page">Главная</a>
         <a class="header__link" href="workouts.html">Каталог</a>
@@ -28,62 +28,19 @@
 
   <main>
     <!-- Секция 1: первый экран -->
-    <section class="hero hero--cover">
-      <picture>
-        <source media="(max-width: 767px)" srcset="images/hero-watch-mobile.webp">
-        <img class="hero__bg" src="images/hero-watch-1700.webp" srcset="images/hero-watch-800.webp 800w, images/hero-watch-1700.webp 1700w" sizes="100vw" width="1700" height="870" alt="" fetchpriority="high">
-      </picture>
-      <span class="hero__overlay" aria-hidden="true"></span>
+    <section class="hero">
       <div class="container hero__inner">
-        <div class="hero__content">
+        <div>
           <h1 class="hero__title">Показатели тренировок и <span class="hero__accent">фитнестрекинг</span></h1>
           <p class="hero__lead">Фитнестрекеры записывают длительность тренировок, пульс и расход калорий. Здесь такие записи из учебного набора собраны в профили: смотрите типичные значения, сравнивайте профили и сопоставляйте с ними свою тренировку.</p>
-          <p class="hero__count">Записей в наборе: <span id="total">…</span></p>
-          <div class="actions">
-            <a class="button" href="workouts.html">Открыть каталог профилей</a>
-          </div>
+          <p class="hero__count"><span id="total">…</span> записей в наборе</p>
           <aside class="note">
             <p class="note__text">Сервис основан на учебных данных и не является медицинской оценкой. Он не дает рекомендаций по тренировкам, питанию и лечению. При проблемах со здоровьем обратитесь к врачу.</p>
           </aside>
         </div>
-      </div>
-    </section>
-
-    <!-- Секция 2: разделы сайта -->
-    <section class="section" aria-labelledby="tiles-title">
-      <div class="container" data-aos="fade-up">
-        <p class="section__eyebrow">Разделы</p>
-        <h2 class="section__title" id="tiles-title">С чего начать</h2>
-        <ul class="tiles">
-          <li class="tiles__item">
-            <a class="tiles__link" href="workouts.html">
-              <span class="tiles__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-              <span class="tiles__name">Каталог профилей</span>
-              <span class="tiles__text">Типичные значения по типам тренировок и уровню опыта.</span>
-            </a>
-          </li>
-          <li class="tiles__item">
-            <a class="tiles__link" href="metrics.html">
-              <span class="tiles__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-              <span class="tiles__name">Показатели и графики</span>
-              <span class="tiles__text">Диаграммы и таблица: как показатели связаны между собой.</span>
-            </a>
-          </li>
-          <li class="tiles__item">
-            <a class="tiles__link" href="compare.html">
-              <span class="tiles__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7H3m0 0 3-3M3 7l3 3M16 17h5m0 0-3-3m3 3-3 3M12 4v16"/></svg></span>
-              <span class="tiles__name">Сравнение профилей</span>
-              <span class="tiles__text">Два профиля рядом: медианы, квартили и число записей.</span>
-            </a>
-          </li>
-          <li class="tiles__item">
-            <a class="tiles__link" href="check.html">
-              <span class="tiles__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 12l5-5"/><path d="M12 3v3M21 12h-3"/></svg></span>
-              <span class="tiles__name">Своя тренировка</span>
-              <span class="tiles__text">Посмотрите, где ваши значения относительно профиля.</span>
-            </a>
-          </li>
-        </ul>
+        <figure class="hero__figure">
+          <img class="media__img" src="images/hero-960.webp" srcset="images/hero-480.webp 480w, images/hero-960.webp 960w" sizes="(min-width: 768px) 40vw, 100vw" width="960" height="640" loading="lazy" alt="Человек на тренировке в спортивном зале">
+        </figure>
       </div>
     </section>
 
@@ -98,8 +55,8 @@
       </div>
     </div>
 
-    <!-- Секция 3: три показателя -->
-    <section class="section section--tint" aria-labelledby="figures-title">
+    <!-- Секция 2: три показателя -->
+    <section class="section" aria-labelledby="figures-title">
       <div class="container" data-aos="fade-up">
         <p class="section__eyebrow">Данные</p>
         <h2 class="section__title" id="figures-title">Типичные показатели набора</h2>
@@ -107,8 +64,8 @@
       </div>
     </section>
 
-    <!-- Секция 4: текст с фотографией -->
-    <section class="section" aria-labelledby="about-title">
+    <!-- Секция 3: текст с фотографией -->
+    <section class="section section--tint" aria-labelledby="about-title">
       <div class="container split" data-aos="fade-up">
         <div>
           <p class="section__eyebrow">О наборе</p>
@@ -122,32 +79,7 @@
       </div>
     </section>
 
-    <!-- Секция 5: как это работает -->
-    <section class="section section--tint" aria-labelledby="steps-title">
-      <div class="container" data-aos="fade-up">
-        <p class="section__eyebrow">Как это работает</p>
-        <h2 class="section__title" id="steps-title">От данных к своей тренировке</h2>
-        <ol class="steps">
-          <li class="steps__item">
-            <span class="steps__num" aria-hidden="true">1</span>
-            <h3 class="steps__name">Выберите профиль</h3>
-            <p class="steps__text">Профиль — это тип тренировки и уровень опыта: от силовых для новичков до кардио для опытных. В каталоге их можно отфильтровать.</p>
-          </li>
-          <li class="steps__item">
-            <span class="steps__num" aria-hidden="true">2</span>
-            <h3 class="steps__name">Сравните типичные значения</h3>
-            <p class="steps__text">Медиана, квартили и число записей показывают, что характерно для профиля, а где значения расходятся.</p>
-          </li>
-          <li class="steps__item">
-            <span class="steps__num" aria-hidden="true">3</span>
-            <h3 class="steps__name">Сопоставьте со своей тренировкой</h3>
-            <p class="steps__text">Введите свою длительность и пульс или калории и посмотрите, где они на шкале относительно профиля.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Секция 6: три карточки профилей -->
+    <!-- Секция 4: три карточки профилей -->
     <section class="section" aria-labelledby="profiles-title">
       <div class="container" data-aos="fade-up">
         <p class="section__eyebrow">Профили</p>
@@ -157,7 +89,7 @@
       </div>
     </section>
 
-    <!-- Секция 7: вопросы и ответы -->
+    <!-- Секция 5: вопросы и ответы -->
     <section class="section section--tint" aria-labelledby="faq-title">
       <div class="container" data-aos="fade-up">
         <p class="section__eyebrow">Вопросы</p>
@@ -183,7 +115,7 @@
       </div>
     </section>
 
-    <!-- Секция 8: призыв -->
+    <!-- Секция 6: призыв -->
     <section class="section" aria-labelledby="cta-title">
       <div class="container split" data-aos="fade-up">
         <div>
