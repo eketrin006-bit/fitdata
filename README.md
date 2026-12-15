@@ -50,6 +50,7 @@
 
 - HTML5 (семантические теги), CSS (mobile-first, Nested БЭМ), JavaScript без фреймворков.
 - [Chart.js](https://www.chartjs.org/) 4.4.1 (подключается с CDN jsDelivr).
+- [AOS](https://github.com/michalsnik/aos) 2.3.4 — анимации появления (CDN unpkg).
 - Шрифты Nunito (заголовки) и Open Sans (основной текст) из Google Fonts.
 - Python 3 с pandas и numpy для подготовки данных (скрипт и ноутбук Google Colab).
 - Git и GitHub, публикация на GitHub Pages.
@@ -75,11 +76,12 @@
 │   ├── groups.json        # агрегаты по 12 профилям
 │   ├── summary.json       # общие значения и срезы
 │   └── raw/               # исходный CSV (65 КБ)
-├── images/                # изображения WebP (480 и 960 px)
+├── images/                # изображения WebP
 │   └── screenshots/       # скриншоты страниц для README
 ├── notebooks/prepare_data.ipynb   # ноутбук Google Colab с шагами подготовки данных
 ├── .gitignore
 ├── LICENSE
+├── DATA_LICENSE.md
 └── README.md
 ```
 
@@ -93,7 +95,17 @@
 
 Концепция: энергичный, но спокойный дизайн с крупными числами, шкалами и диаграммами на светлом фоне и большим количеством свободного места. Прототипы всех страниц нарисованы для ширин 1280, 768 и 320 px.
 
-**Прототипы:** <!-- TODO: вставьте ссылку на прототипы или укажите папку с файлами, например docs/prototypes/ --> [ссылка или папка]
+**Прототипы:** папка [`docs/prototypes/`](docs/prototypes/).
+
+| Страница | 1280 px | 768 px | 320 px |
+|---|---|---|---|
+| Главная | [открыть](docs/prototypes/01-glavnaya-1280.svg) | [открыть](docs/prototypes/01-glavnaya-768.svg) | [открыть](docs/prototypes/01-glavnaya-320.svg) |
+| Каталог | [открыть](docs/prototypes/02-katalog-1280.svg) | [открыть](docs/prototypes/02-katalog-768.svg) | [открыть](docs/prototypes/02-katalog-320.svg) |
+| Профиль | [открыть](docs/prototypes/03-profil-1280.svg) | [открыть](docs/prototypes/03-profil-768.svg) | [открыть](docs/prototypes/03-profil-320.svg) |
+| Показатели | [открыть](docs/prototypes/04-pokazateli-1280.svg) | [открыть](docs/prototypes/04-pokazateli-768.svg) | [открыть](docs/prototypes/04-pokazateli-320.svg) |
+| Сравнение | [открыть](docs/prototypes/05-sravnenie-1280.svg) | [открыть](docs/prototypes/05-sravnenie-768.svg) | [открыть](docs/prototypes/05-sravnenie-320.svg) |
+| Своя тренировка | [открыть](docs/prototypes/06-svoya-trenirovka-1280.svg) | [открыть](docs/prototypes/06-svoya-trenirovka-768.svg) | [открыть](docs/prototypes/06-svoya-trenirovka-320.svg) |
+| О данных | [открыть](docs/prototypes/07-o-dannyh-1280.svg) | [открыть](docs/prototypes/07-o-dannyh-768.svg) | [открыть](docs/prototypes/07-o-dannyh-320.svg) |
 
 Шрифты: Nunito (заголовки), Open Sans (основной текст). Цвета и размеры зафиксированы в CSS-переменных (`css/base/variables.css`).
 
@@ -138,7 +150,7 @@
 
 ## Источники изображений
 
-Фотографии взяты на Pexels и Unsplash и используются по их лицензиям. Для каждой страницы хранится уменьшенная копия в WebP в двух размерах: 480 и 960 px по ширине.
+Фотографии взяты на Pexels и Unsplash и используются по их лицензиям. Для каждой страницы хранится уменьшенная копия в WebP в двух размерах: 480 и 960 px по ширине (для первого экрана главной — 800 и 1700 px и отдельный вертикальный вариант для телефонов).
 
 | Файл | Автор | Ссылка | Сервис |
 |---|---|---|---|
@@ -148,7 +160,7 @@
 | `images/about-*.webp` | Tima Miroshnichenko | https://www.pexels.com/ru-ru/photo/5327451/ | Pexels |
 | `images/metrics-*.webp` | Ahmed Akeri | https://www.pexels.com/ru-ru/photo/19961775/ | Pexels |
 | `images/check-*.webp` | Anna Shvets | https://www.pexels.com/ru-ru/photo/5262861/ | Pexels |
-| `images/compare-*.webp` | Anna Svets | https://www.pexels.com/ru-ru/photo/5262862/ | Pexels |
+| `images/compare-*.webp` | Anna Shvets | https://www.pexels.com/ru-ru/photo/5262862/ | Pexels |
 | `images/catalog-*.webp` | Towfiqu Barbhuiya | https://www.pexels.com/ru-ru/photo/8680596/ | Pexels |
 
 Схема пульса на странице «Показатели» нарисована автором работы.
@@ -157,7 +169,7 @@
 
 - Код проекта: MIT (файл `LICENSE`).
 - Данные: Apache 2.0 (Vala Khorasani, Kaggle), подробнее в `DATA_LICENSE.md`.
-- Chart.js: MIT.
+- Chart.js и AOS: MIT.
 - Шрифты Nunito и Open Sans: SIL Open Font License (Google Fonts).
 
 ## Автор
