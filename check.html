@@ -39,7 +39,7 @@
       </div>
     </section>
     <figure class="banner container">
-  <img class="banner__img" src="images/check-960.webp" srcset="images/check-480.webp 480w, images/check-960.webp 960w" sizes="(min-width: 1120px) 1120px, 100vw" width="960" height="640" loading="lazy" alt="Фитнес-браслет">
+  <img class="banner__img" src="images/check-960.webp" srcset="images/check-480.webp 480w, images/check-960.webp 960w" sizes="(min-width: 1120px) 1120px, 100vw" width="960" height="640" loading="lazy" alt="Две женщины сидят на беговой дорожке, рядом бутылки с водой">
 </figure>
 
     <div class="container">
@@ -104,6 +104,8 @@
           <h2 class="section__title" id="result-title">Результат</h2>
           <p class="section__text" id="result-lead" role="status"></p>
           <div id="result-scales"></div>
+          <div class="chart"><canvas id="chart-check" role="img" aria-label="Столбчатая диаграмма: отклонение ваших значений от медианы профиля"></canvas></div>
+          <p class="section__text" id="result-interpretation"></p>
         </div>
       </section>
     </div>
@@ -141,6 +143,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/modal.js"></script>
   <script src="js/check.js"></script>
   <script src="js/ui.js"></script>
